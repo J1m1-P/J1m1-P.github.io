@@ -19,6 +19,19 @@ const CAT_IMAGES = [
   "/images/cats/protected/gray-lying.png",
 ];
 
+const createWelcomeEntry = (previousEmote) => {
+  const { welcome, catEmotes } = terminal;
+  const choices = catEmotes.filter((emote) => emote !== previousEmote);
+  const catEmote = choices[Math.floor(Math.random() * choices.length)] ?? previousEmote;
+  const welcomeText = welcome.join("\n");
+
+  return {
+    id: 0,
+    catEmote,
+    result: { text: catEmote ? `${welcomeText} ${catEmote}` : welcomeText },
+  };
+};
+
 const pathLabel = (parts) => (parts.length ? `~/${parts.join("/")}` : "~");
 const isFile = (node) => Object.hasOwn(node, "content");
 
@@ -68,13 +81,24 @@ const Terminal = () => {
   const [currentPath, setCurrentPath] = useState([]);
   const [user, setUser] = useState(terminal.user);
   const [host, setHost] = useState(terminal.host);
-  const [history, setHistory] = useState([
-    { id: 0, result: { text: terminal.welcome.join("\n") } },
-  ]);
+  const [history, setHistory] = useState(() => [createWelcomeEntry()]);
   const [input, setInput] = useState("");
   const nextId = useRef(1);
   const inputRef = useRef(null);
   const bodyRef = useRef(null);
+
+  const clickCat = () => {
+    const welcomeEntry = createWelcomeEntry(history[0]?.catEmote);
+    setHistory((items) => [
+      welcomeEntry,
+      ...(items[0]?.id === welcomeEntry.id ? items.slice(1) : items),
+    ]);
+
+    if (input === "") {
+      setInput("meow");
+      inputRef.current?.focus();
+    }
+  };
 
   useEffect(() => {
     bodyRef.current?.scrollTo({
@@ -187,12 +211,8 @@ const Terminal = () => {
       <button
         className="terminal-cat"
         type="button"
-        aria-label="Type meow in terminal"
-        onClick={() => {
-          if (input !== "") return;
-          setInput("meow");
-          inputRef.current?.focus();
-        }}
+        aria-label="Change the terminal cat symbol"
+        onClick={clickCat}
       >
         <img src={catImage} alt="" />
       </button>
