@@ -22,13 +22,13 @@ export const site = {
 
   about: {
     eyebrow: "About",
-    title: "My Background",
+    title: "Who I Am",
     description:
-      "I'm a third-year Engineering Physics student at UBC who enjoys working with both software and hardware. I'm especially interested in firmware, embedded systems, controls, and anything that interacts with the physical world.",
+      "I'm a third-year Engineering Physics student at UBC with interests in firmware, embedded systems, robotics, and machine learning. I enjoy working at the intersection of software and hardware, understanding how systems work and bringing ideas into the physical world.",
     details:
-      "I like projects where I get to think through design decisions, tradeoffs, and physical constraints with other people. I'm currently co-leading the UBC Rocket Firmware Team, and I'm also researching a personal project involving an FPV quadcopter with a custom STM32-based flight controller.",
+      "One of my long-term goals is to build my own computer from the ground up, from designing the processor and computer architecture to developing my own operating system. I'm currently co-leading the UBC Rocket Firmware Team while exploring personal projects that allow me to learn more about different areas of engineering.",
     opportunity:
-      "I'm always looking to learn something new and contribute to interesting projects, so if anything I'm working on catches your interest, feel free to reach out!",
+      "I enjoy working through challenging problems, learning unfamiliar technologies, and collaborating with people who share a curiosity for how things work. I'm always open to new ideas and opportunities, so feel free to reach out!",
   },
 
   projects: {
