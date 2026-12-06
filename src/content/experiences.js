@@ -10,7 +10,7 @@ export const experiences = [
     image: "/images/experience/firmware-team-lead2.png",
     imageAlt: "Firmware work with UBC Rocket",
     summary:
-      "As Firmware Lead at UBC Rocket, I lead firmware development across our thrust-vectoring and multi-stage rocket projects, coordinating technical priorities, reviewing contributions, and mentoring new members. I also develop onboarding materials and technical lessons to help new developers get hands-on experience with embedded systems. \n\n On the technical side, I'm leading the modernization of our STM32-based flight-control firmware, including restructuring the codebase into modular hardware, service, and application layers, improving CMake build workflows, and introducing GitHub CI. My work also involves dual-core STM32H745 development, peripheral integration, FreeRTOS, and communication interfaces. I collaborate closely with the Controls and Avionics teams to translate system requirements into reliable, testable firmware for upcoming flight tests.",
+      "I co-lead a nine-member firmware team at UBC Rocket, guiding technical decisions, coordinating development, reviewing code, and mentoring new members. My technical work focuses on modernizing our STM32-based flight-control firmware, establishing a modular architecture, and collaborating with the Controls and Avionics teams on system integration.",
   },
   {
     title: "Embedded Firmware Developer",
@@ -18,8 +18,8 @@ export const experiences = [
     date: "July 2025 - Aug 2026",
     image: "/images/experience/embedded-firmware-developer2.jpg",
     imageAlt: "Embedded firmware development with UBC Rocket",
-    summary: 
-      "As an Embedded Firmware Developer at UBC Rocket, I worked on both flight-controller firmware and ground-control software for our thrust-vectoring rocket. I developed and improved our C++/Qt 6 ground control station, supporting real-time telemetry visualization, vehicle configuration, radio communication, and sensor-data monitoring during testing. \n\n On the embedded side, I developed and refactored STM32 peripheral drivers, including servo-control interfaces, and contributed to early DShot communication development for electronic speed controllers. I also worked with embedded communication protocols, sensor integration, and debugging hardware-software interactions. Through this role, I gained hands-on experience building real-time embedded systems and integrating firmware with the broader vehicle architecture.",
+    summary:
+      "I contributed to flight-control firmware and developed C++/Qt 6 ground-control software for UBC Rocket's thrust-vectoring vehicle. My work involved real-time telemetry, STM32 peripheral drivers, actuator control, communication protocols, and hardware debugging. This experience helped me build a strong foundation in embedded systems and collaborative software development.",
   },
   {
     title: "Engineering Physics",
@@ -28,7 +28,7 @@ export const experiences = [
     image: "/images/experience/engineering-physics.png",
     imageAlt: "Engineering Physics at UBC",
     summary:
-      "I joined Engineering Physics because I wanted to work across software, hardware, applied mathematics, and physics instead of staying focused on just one area. It's helped me look at projects from different perspectives and think more about how the whole system fits together, rather than only the part I'm working on. The project-heavy courses have also given me valuable hands-on experience in robotics, instrumentation, and system design.",
+      "I chose Engineering Physics because I wanted to explore software, hardware, mathematics, and physics without limiting myself to a single discipline. The program's project-based approach has given me hands-on experience in robotics, electronics, instrumentation, and system design, while teaching me to approach engineering problems from different perspectives.",
   },
   {
     title: "Bachelor of Applied Science",
@@ -37,7 +37,7 @@ export const experiences = [
     image: "/images/experience/bachelor-of-applied-science.jpg",
     imageAlt: "Engineering at the University of British Columbia",
     summary:
-      "I started at UBC in general engineering, where I got my first real exposure to programming, electronics, and full-stack design. As I worked on more projects, I developed a strong interest in the field of firmware and embedded systems, which eventually led me to pursue Engineering Physics to build a deeper foundation in those areas.",
+      "I began my engineering journey at UBC, where I developed an interest in programming, electronics, and engineering design. Through coursework and hands-on projects, I discovered my interest in firmware and embedded systems, which led me to pursue Engineering Physics.",
   },
 ];
 
