@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import PageButton from "../components/ui/PageButton.jsx";
 import FeaturedProjectCarousel from "../features/projects/FeaturedProjectCarousel.jsx";
 import SecondaryProjectCard, {
@@ -52,39 +52,34 @@ const ProjectsPage = () => {
             <h2 id="more-projects-title">More Projects</h2>
           </div>
           <div className="secondary-projects-grid">
-            {secondaryProjectRows.map((row, rowIndex) => {
-              const expandedIndex = row.findIndex(({ id }) => id === expandedProjectId);
-              const detailProject = expandedIndex >= 0 ? row[expandedIndex] : row[0];
-              const anchor = expandedIndex === 1 ? "right" : "left";
-              const detailsId = `secondary-project-details-row-${rowIndex}`;
-
-              return (
-                <div
-                  className={`secondary-project-row secondary-project-row--anchor-${anchor}`}
-                  key={row.map(({ id }) => id).join("-")}
-                >
-                  {row.map((project, columnIndex) => (
-                    <SecondaryProjectCard
-                      key={project.id}
-                      project={project}
-                      revealIndex={(rowIndex * 2) + columnIndex}
-                      earlyReveal={(rowIndex * 2) + columnIndex >= 2}
-                      isExpanded={expandedProjectId === project.id}
-                      detailsId={detailsId}
-                      onToggle={() => setExpandedProjectId((currentId) => (
-                        currentId === project.id ? null : project.id
-                      ))}
-                    />
-                  ))}
-                  <SecondaryProjectDetails
-                    project={detailProject}
-                    detailsId={detailsId}
-                    isExpanded={expandedIndex >= 0}
-                    anchor={anchor}
-                  />
-                </div>
-              );
-            })}
+            {secondaryProjectRows.map((row, rowIndex) => (
+              <div className="secondary-project-row" key={row[0].id}>
+                {row.map((project, columnIndex) => {
+                  const detailsId = `${project.id}-details`;
+                  const isExpanded = expandedProjectId === project.id;
+                  return (
+                    <Fragment key={project.id}>
+                      <SecondaryProjectCard
+                        project={project}
+                        revealIndex={(rowIndex * 2) + columnIndex}
+                        earlyReveal={rowIndex > 0}
+                        isExpanded={isExpanded}
+                        detailsId={detailsId}
+                        onToggle={() => setExpandedProjectId((currentId) => (
+                          currentId === project.id ? null : project.id
+                        ))}
+                      />
+                      <SecondaryProjectDetails
+                        project={project}
+                        detailsId={detailsId}
+                        isExpanded={isExpanded}
+                        anchor={columnIndex === 0 ? "left" : "right"}
+                      />
+                    </Fragment>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </section>
       )}

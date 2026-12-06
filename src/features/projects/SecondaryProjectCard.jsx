@@ -3,6 +3,10 @@ import ProjectGalleryButton from "./ProjectGalleryButton.jsx";
 import ProjectImageLightbox from "./ProjectImageLightbox.jsx";
 import ProjectStatus from "./ProjectStatus.jsx";
 
+const getDetailsSummary = ({ summary, compactSummary, subprojects }) => (
+  subprojects?.length || !compactSummary || summary === compactSummary ? null : summary
+);
+
 const ExternalIcon = ({ type }) => {
   if (type === "github") {
     return <img src="/images/icons/technologies/github.svg" alt="" />;
@@ -26,7 +30,7 @@ const CompactLinks = ({ project }) => {
     project.news && { href: project.news, label: "News", type: "website" },
   ].filter(Boolean);
 
-  if (links.length === 0 && !project.privateSource && !project.extraPic?.length) return null;
+  if (links.length === 0 && !project.privateSource && !project.projectType && !project.extraPic?.length) return null;
 
   return (
     <div className="secondary-project-links" aria-label={`${project.title} links`}>
@@ -52,6 +56,9 @@ const CompactLinks = ({ project }) => {
           <span>{project.projectType ? `${project.projectType} · Source Private` : "Source · Private"}</span>
         </span>
       )}
+      {project.projectType && !project.privateSource && (
+        <span className="secondary-project-source-note">{project.projectType}</span>
+      )}
     </div>
   );
 };
@@ -69,8 +76,7 @@ const SecondaryProjectCard = ({
       ? { rootMargin: "0px 0px 5%", threshold: 0.05 }
       : { rootMargin: "0px 0px -6%", threshold: 0.12 },
   );
-  const visibleSkills = project.skills?.slice(0, project.visibleSkillCount ?? 6);
-  const hasDetails = Boolean(project.summary || project.subprojects?.length);
+  const hasDetails = Boolean(project.subprojects?.length || getDetailsSummary(project));
 
   return (
     <article
@@ -100,9 +106,9 @@ const SecondaryProjectCard = ({
               {project.compactSummary ?? project.summary}
             </p>
           </div>
-          {visibleSkills?.length > 0 && (
+          {project.skills?.length > 0 && (
             <div className="secondary-project-tags" aria-label="Skills and technologies">
-              {visibleSkills.map((skill) => <span key={skill}>{skill}</span>)}
+              {project.skills.map((skill) => <span key={skill}>{skill}</span>)}
             </div>
           )}
 
@@ -116,7 +122,7 @@ const SecondaryProjectCard = ({
                 aria-controls={detailsId}
                 onClick={onToggle}
               >
-                <span>{isExpanded ? "Hide Details" : "More Details"}</span>
+                <span>{isExpanded ? "Hide Information" : "More Information"}</span>
                 <span className="secondary-project-chevron" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
                 </span>
@@ -129,48 +135,57 @@ const SecondaryProjectCard = ({
   );
 };
 
-export const SecondaryProjectDetails = ({ project, detailsId, isExpanded, anchor }) => (
-  <div
-    id={detailsId}
-    className={`secondary-project-details secondary-project-details--anchor-${anchor}${isExpanded ? " is-expanded" : ""}`}
-    aria-hidden={!isExpanded}
-    inert={!isExpanded}
-  >
-    <div className="secondary-project-details-inner">
-      <div className="secondary-project-details-surface">
-        {project.summary && <p>{project.summary}</p>}
-        {project.subprojects?.length > 0 && (
-          <div className={`secondary-project-sections${project.detailsLayout ? ` secondary-project-sections--${project.detailsLayout}` : ""}`}>
-            {project.subprojects.map((section) => (
-              <section key={section.title} className="secondary-project-section">
-                <h3>{section.title}</h3>
-                <p>{section.description}</p>
-                {section.extraPic?.length > 0 && (
-                  <div className="subproject-actions">
-                    <ProjectGalleryButton extraPic={section.extraPic} title={section.title} compact />
-                  </div>
-                )}
-                {section.images?.length > 0 && (
-                  <div className="secondary-project-detail-images">
-                    {section.images.map(({ src, alt }) => (
-                      <ProjectImageLightbox
-                        key={src}
-                        src={src}
-                        alt={alt ?? section.title}
-                        triggerClassName="secondary-project-detail-image-trigger"
-                        imageClassName="secondary-project-detail-image"
-                        loading="lazy"
-                      />
-                    ))}
-                  </div>
-                )}
-              </section>
-            ))}
-          </div>
-        )}
+export const SecondaryProjectDetails = ({ project, detailsId, isExpanded, anchor }) => {
+  const sections = project.subprojects ?? [];
+  const summary = getDetailsSummary(project);
+  if (!sections.length && !summary) return null;
+
+  return (
+    <div
+      id={detailsId}
+      className={`secondary-project-details secondary-project-details--anchor-${anchor}${isExpanded ? " is-expanded" : ""}`}
+      aria-hidden={!isExpanded}
+      inert={!isExpanded}
+    >
+      <div className="secondary-project-details-inner">
+        <div className="secondary-project-details-surface">
+          {summary && <p>{summary}</p>}
+          {sections.length > 0 && (
+            <div
+              className="secondary-project-sections"
+              style={{ "--section-columns": Math.min(sections.length, 3) }}
+            >
+              {sections.map((section) => (
+                <section key={section.title} className="secondary-project-section">
+                  <h3>{section.title}</h3>
+                  <p>{section.description}</p>
+                  {section.extraPic?.length > 0 && (
+                    <div className="subproject-actions">
+                      <ProjectGalleryButton extraPic={section.extraPic} title={section.title} compact />
+                    </div>
+                  )}
+                  {section.images?.length > 0 && (
+                    <div className="secondary-project-detail-images">
+                      {section.images.map(({ src, alt }) => (
+                        <ProjectImageLightbox
+                          key={src}
+                          src={src}
+                          alt={alt ?? section.title}
+                          triggerClassName="secondary-project-detail-image-trigger"
+                          imageClassName="secondary-project-detail-image"
+                          loading="lazy"
+                        />
+                      ))}
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default SecondaryProjectCard;

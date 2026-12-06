@@ -29,7 +29,7 @@ export const projects = [
     image: "/images/projects/crabby/crabby-cover.png",
 
     summary:
-      "Crabby is an autonomous competition robot developed for a UBC Engineering Physics course, built around two ESP32-S3 microcontrollers and a Raspberry Pi. It combined a four-wheel omni-directional drivetrain, closed-loop motor control, optical odometry, ToF sensing, computer vision, and custom inter-processor communication to autonomously navigate and execute competition tasks. Crabby was the only robot capable of completing all five tasks and finished third overall, despite scoring more points than the second-place robot.",
+      "Autonomous competition robot built around two ESP32-S3s and a Raspberry Pi, with custom electronics, omnidirectional motion, optical odometry, and computer vision. I led embedded firmware development and contributed to electronics, controls, and integration. Our team placed third in UBC Engineering Physics' competition despite outscoring second place, with the only robot capable of completing all five tasks.",
 
     skills: [
       "C/C++",
@@ -93,13 +93,34 @@ export const projects = [
         src: "/images/projects/crabby/crabby-3.jpg",
         alt: "Crabby autonomous Mars rover, photo 3",
       },
+      {
+        src: "/images/projects/crabby/crabby-cad-front.png",
+        alt: "Crabby CAD model - front",
+      },
+      {
+        src: "/images/projects/crabby/crabby-cad-back.png",
+        alt: "Crabby CAD model - back",
+      },
     ],
 
     subprojects: [
       {
-        title: "PCB Design",
+        title: "Firmware & Autonomous Control",
+        fullWidth: true,
         description:
-          "I designed a set of custom PCBs to clean up Crabby's electrical system and make the hardware easier to build and maintain. That included dedicated boards for power distribution, motor-control logic, tape-following sensors, and H-bridge motor driving, which cut down on loose wiring and gave the robot a much more organized and reliable electrical layout.",
+          "I developed modular C/C++ drivers for DC motors, stepper motors, encoders, servos, and tape-following sensors, integrating PWM, SPI optical sensors, I2C ToF sensors, and LiDAR libraries. I also developed a non-blocking task-sequencing framework that separated autonomous behavior from hardware operations, allowing the team to independently tune and modify competition tasks.",
+      },
+
+      {
+        title: "Inter-Processor Communication",
+        description:
+          "I designed a custom binary UART protocol connecting two ESP32-S3s and a Raspberry Pi. Packets used a two-byte magic header, payload length, command ID, and checksum. Non-blocking parsing, packet validation, and retransmission supported reliable exchange of commands, sensor measurements, and vision detections.",
+      },
+
+      {
+        title: "PCB Design & Hardware Validation",
+        description:
+          "I designed, assembled, and validated four custom PCBs for power distribution, motor-control logic, tape sensing, and H-bridge motor driving. Using oscilloscopes, logic analyzers, and module-level and integration tests, I diagnosed PWM initialization, active-brake behavior, communication timing, and electrical faults.",
         images: [
           {
             src: "/images/projects/crabby/pcb/crabby-pcb-schematic-1.png",
@@ -194,37 +215,20 @@ export const projects = [
       },
 
       {
-        title: "CAD / Mechanical",
+        title: "Motion Control & Optical Odometry",
         description:
-          "The mechanical design was built around handling several very different competition tasks without making the robot overly complicated. It used dedicated claws for habitat pieces, three smaller claws that could grab and stack all three tower pieces together, and a motorized locating mechanism with a V-shaped guide and microswitch to precisely find the tower base. The robot also carried a metal-detection arm on the right side and suspended optical sensors on both sides so they could stay close to the floor and maintain reliable readings over uneven surfaces.",
-        images: [
-          {
-            src: "/images/projects/crabby/crabby-cad-front.png",
-            alt: "Crabby CAD model - front",
-          },
-          {
-            src: "/images/projects/crabby/crabby-cad-back.png",
-            alt: "Crabby CAD model - back",
-          },
-        ],
-      },
-
-      {
-        title: "Firmware / Drivers",
-        description:
-          "I built Crabby's firmware around a modular driver layer that handled everything from motors and encoders to servos and custom tape-following sensors. The two ESP32-S3s and Raspberry Pi communicated over UART, while SPI and I2C connected the optical and LiDAR sensors; I also integrated the vendor LiDAR libraries, added module-level tests, and kept the overall code structure clean so behaviors could be tuned, swapped, and debugged quickly.",
-      },
-
-      {
-        title: "Controls",
-        description:
-          "Our team built Crabby's four-wheel omni-directional drivetrain with a 30-degree wheel bias, giving the robot more usable torque for climbing the competition ramp while still allowing omnidirectional movement. For odometry, we mounted two optical sensors on opposite sides of the robot and used the difference between their measurements to estimate rotation and yaw, letting us track heading without relying on a gyroscope or IMU.",
+          "Our team developed a four-wheel omnidirectional drivetrain with a 30-degree wheel bias for improved ramp-climbing torque. Two PMW3610 optical sensors estimated relative motion and heading without an IMU. I contributed to sensor drivers, closed-loop motor control, and firmware integration.",
       },
 
       {
         title: "Computer Vision",
         description:
-          "A teammate and I built the vision pipeline that ran on the Raspberry Pi, training a YOLO model to detect the targets Crabby needed during autonomous tasks. Our final model reached about 99.9% precision, 98.1% recall, and 88.8% mAP50-95, and its detections were sent back to the embedded controllers to drive the robot's task logic.",
+          "A teammate and I developed a YOLO-based vision pipeline on the Raspberry Pi, communicating target detections to the embedded controllers for autonomous task execution.",
+        metrics: [
+          { label: "Precision", value: "99.9%" },
+          { label: "Recall", value: "98.1%" },
+          { label: "mAP50–95", value: "88.8%" },
+        ],
         images: [
           {
             src: "/images/projects/crabby/vision-pipeline.png",
@@ -244,7 +248,7 @@ export const projects = [
     image: "/images/projects/ulysses-firmware/ulysses-firmware-cover.jpg",
 
     summary:
-      "Ulysses is the embedded flight-control firmware for UBC Rocket's experimental thrust-vectoring rocket, built around a dual-core STM32H745 microcontroller (Cortex-M7/M4) and FreeRTOS. The system integrates onboard sensors, state estimation, and real-time control algorithms to support active vehicle stabilization and thrust-vectoring. It incorporates motor and servo control, radio telemetry, inter-core communication, and SD-card flight-data logging. As Firmware Lead, I'm helping modernize the codebase with a modular hardware-abstraction architecture, CMake-based builds, automated testing, and GitHub CI to improve maintainability, reliability, and development workflows.",
+      "Ulysses is the dual-core STM32H745 flight-control firmware for UBC Rocket's experimental thrust-vectoring rocket. As Firmware Lead, I co-lead a nine-member firmware team, guide the modernization of our FreeRTOS-based architecture, and contribute to hardware drivers, communication protocols, system integration, and development infrastructure.",
 
     skills: [
       "C/C++",
@@ -294,9 +298,9 @@ export const projects = [
 
     subprojects: [
       {
-        title: "Firmware Architecture & FreeRTOS",
+        title: "Firmware Architecture & Leadership",
         description:
-          "Ulysses runs on an STM32H745 dual-core flight controller, utilizing Cortex-M7 and Cortex-M4 processors with FreeRTOS for real-time embedded operations. The firmware follows a layered architecture separating hardware peripherals, I/O interfaces, system services, and application logic. As Firmware Lead, I'm guiding the modernization of this architecture, restructuring the codebase into modular components, establishing clearer boundaries between layers, and coordinating the migration of existing flight-control functionality.",
+          "As Firmware Co-Lead, I co-lead a nine-member team modernizing the dual-core STM32H745 FreeRTOS firmware. I define module boundaries, review hardware abstraction and service interfaces, coordinate legacy functionality migration, and guide real-time task and inter-core communication architecture alongside Controls and Avionics.",
         images: [
           {
             src: "/images/projects/ulysses-firmware/architecture.png",
@@ -305,9 +309,9 @@ export const projects = [
       },
 
       {
-        title: "Sensors & Actuators Drivers",
+        title: "Peripheral & Device Drivers",
         description:
-          "As Firmware Lead, I review PRs involving STM32 peripheral configuration, driver development, and hardware integration, with particular attention to clock configurations, registers, interrupts, DMA, and communication timing. My hands-on work includes implementing asynchronous, interrupt-driven I2C communication from scratch, refactoring servo drivers, developing PWM-based actuation, and contributing to early DShot communication for ESCs. I also have experience implementing UART and SPI interfaces, integrating IMUs and other sensors using vendor libraries, and working with peripheral registers and datasheets to debug hardware behavior.",
+          "I implemented asynchronous, interrupt-driven I2C from scratch, developed a generic IMU driver interface supporting synchronous and asynchronous sensor acquisition, refactored servo drivers, developed PWM actuator control, and contributed to early DShot communication. I also review SPI/UART drivers, STM32 clock configurations, peripheral registers, interrupts, DMA, bus arbitration, concurrency, and hardware integration.",
         images: [
           {
             src: "/images/projects/ulysses-firmware/mech-design/mech-design-5.png",
@@ -316,20 +320,9 @@ export const projects = [
       },
 
       {
-        title: "Flight Control & State Estimation",
+        title: "Communication & Data Logging",
         description:
-          "As a member of both the Firmware and Controls teams, I work closely with controls developers to integrate PID-based flight-control algorithms and Extended Kalman Filter (EKF) state estimation into our STM32 firmware. I've also been independently studying Kalman filtering, sensor fusion, and control theory to better understand how sensor measurements are processed into reliable state estimates for feedback control. I also contributed to the development of the Ulysses Ground Control Station alongside other team members, building tools for real-time telemetry visualization, PID tuning, vehicle configuration, and diagnostics to support the Controls team's testing and development.",
-        images: [
-          {
-            src: "images/projects/ulysses-firmware/controls-design.png",
-          },
-        ],
-      },
-
-      {
-        title: "Communication & Flight Data Logging",
-        description:
-          "Ulysses' previous firmware implementation supports bidirectional communication with the Ground Control Station through RFD900 radio modules and UART, using Protocol Buffers, COBS framing, and CRC16 for structured packet transmission. The system handles flight commands, PID tuning, vehicle configuration, and periodic telemetry containing estimated states, actuator outputs, and system health. It also implements asynchronous SD-card logging using DMA, buffered writes, and inter-core data transfer, alongside Python tools for decoding flight records and supporting post-test analysis.",
+          "I contribute to the redesign of Protocol Buffers schemas for commands, telemetry, device health, and PID configuration, accounting for nanopb and embedded memory constraints. The previous firmware uses RFD900/UART, COBS framing, CRC16, and asynchronous DMA-buffered SD logging with Python decoding tools.",
         projectLink: {
           projectId: "ubc-rocket-ulysses-gcs",
           label: "View Ground Control Station",
@@ -337,16 +330,28 @@ export const projects = [
       },
 
       {
-        title: "Development Infrastructue & Testing",
+        title: "Flight Control & State Estimation",
         description:
-          "I work with CMake-based dual-core STM32 builds and GitHub Actions CI, which runs Debug/Release builds and automated code-format checks. As Firmware Lead, I review PRs involving STM32 clock-tree configurations, peripheral initialization, interrupt and DMA handling, and driver implementations. I also help establish the firmware's layered architecture, coding conventions, and development workflow, including structured PR reviews and technical documentation.",
+          "I collaborate with the Controls team to integrate PID flight control and Extended Kalman Filter state estimation into the embedded firmware, focusing on the real-time interfaces connecting sensor measurements, state estimation, control algorithms, and actuator outputs.",
+        images: [
+          {
+            src: "/images/projects/ulysses-firmware/controls-design.png",
+          },
+        ],
+      },
+
+      {
+        title: "Development Infrastructure & Testing",
+        description:
+          "I work with CMake, Ninja, ARM embedded toolchains, and GitHub Actions for independent Cortex-M7/M4 Debug and Release builds, automated testing, and formatting checks. I also help establish unit and integration testing practices, coding conventions, structured PR reviews, and technical documentation.",
       },
     ],
   },
 
+  // Secondary Projects
   {
     id: "crashy-fpv-drone",
-    tier: "featured",
+    tier: "secondary",
     status: "in-progress",
     title: "Crashy - Dual-Core FPV Quadcopter",
 
@@ -354,19 +359,17 @@ export const projects = [
     imageAlt: "Crashy custom FPV quadcopter project",
 
     summary:
-      "Crashy is a custom FPV quadcopter I'm developing with a team of four, built around a dual-core STM32 microcontroller (Cortex-M7/M4). Our goal is to build a complete quadcopter with a custom flight controller, integrating embedded firmware, sensor fusion, and feedback control for stable flight. My primary focus is firmware development, while also collaborating on PCB design, flight-control algorithms, and stabilization. So far, I've established the dual-core build system, modular firmware architecture, and GitHub CI pipeline. Upcoming work includes FreeRTOS, inter-core communication, sensor integration, Kalman filtering, PID control, DShot motor communication, and custom flight-controller hardware.",
+      "Custom STM32H755-based FPV quadcopter developed by a four-person team, with dual-core firmware builds, modular application architecture, and automated CI.",
 
     skills: [
       "C/C++",
       "STM32H755",
+      "ARM Cortex-M",
       "Dual-Core Firmware",
-      "IPC",
-      "FreeRTOS",
-      "CRSF / ExpressLRS",
-      "DShot",
-      "Kalman Filtering",
-      "PCB Design",
+      "FreeRTOS (planned)",
       "CMake",
+      "GitHub Actions",
+      "PCB Design",
     ],
 
     github: "https://github.com/Kestrel-V/Crashy",
@@ -375,36 +378,108 @@ export const projects = [
       {
         title: "Dual-Core Firmware Architecture",
         description:
-          "Crashy's firmware uses a dual-core STM32, with the Cortex-M7 intended for flight-critical control and the Cortex-M4 for background services. I've established independent firmware builds for both cores and laid the foundation for a modular architecture separating application logic from hardware-specific code. Next steps include FreeRTOS integration, inter-core communication, and real-time flight-control tasks.",
+          "Established separate Cortex-M7/M4 application builds, startup code, linker scripts, and modular firmware boundaries. The planned FreeRTOS architecture assigns flight-critical control to the M7 and background services to the M4, with IPC between cores.",
       },
 
       {
-        title: "Flight Control & State Estimation",
+        title: "Development Infrastructure & Electronics",
         description:
-          "I'm collaborating on the development of Crashy's flight-control and stabilization algorithms, with a focus on Kalman-based sensor fusion, attitude estimation, and PID control. The goal is to combine onboard sensor measurements into reliable orientation estimates and use them for real-time motor control. I'm currently studying and designing these algorithms ahead of embedded implementation and hardware testing.",
-      },
-
-      {
-        title: "Electronics & PCB Design",
-        description:
-          "I'm collaborating with a teammate to design a custom STM32-based flight-controller PCB, integrating onboard sensors, power regulation, ESC interfaces, and communication peripherals. We've completed component selection, with the next stages focusing on schematic design, PCB layout, and hardware testing to develop a compact, reliable flight controller.",
-      },
-
-      {
-        title: "Motor Control & Communication",
-        description:
-          "Crashy will use DShot for ESC motor control and ExpressLRS with CRSF for wireless communication. For initial testing, we plan to use a USB controller connected to a laptop running the open-source ELRS Joystick Control tool to transmit pilot inputs through an ExpressLRS module. Future development will focus on integrating the communication drivers, validating motor control and telemetry, and exploring more advanced control and FPV capabilities.",
-      },
-
-      {
-        title: "Development Infrastructure & Testing",
-        description:
-          "I've established a CMake-based build system for both STM32 cores, supporting independent Debug and Release firmware builds. I also configured GitHub Actions CI to automatically compile both cores, verify build outputs, and enforce code-formatting checks. Upcoming work includes hardware debugging, driver-level testing, and flight-control validation.",
+          "Configured CMake Debug/Release presets, ARM GCC cross-compilation, debugging configurations, and GitHub Actions build and formatting checks. Collaborated on component selection for the custom flight-controller PCB.",
       },
     ],
   },
 
-  // Secondary Projects
+  {
+    id: "risc-v-processor",
+    tier: "secondary",
+    status: "completed",
+    title: "32-bit RISC-V Processor",
+
+    image: "/images/projects/risc-v-processor/simpleCPU.jpg",
+    imageAlt: "DE10-Lite FPGA board with its seven-segment displays lit",
+
+    summary:
+      "Single-cycle RV32I processor implemented in SystemVerilog, supporting 13 instructions through a custom datapath and control logic.",
+
+    skills: [
+      "SystemVerilog",
+      "RISC-V",
+      "RTL Design",
+      "FPGA",
+      "Digital Logic",
+      "Computer Architecture",
+    ],
+
+    extraPic: [
+      {
+        src: "/images/projects/risc-v-processor/diagram.png",
+        alt: "8-bit datapath reference diagram with a register file, ALU, memory, and display outputs",
+      },
+      {
+        src: "/images/projects/risc-v-processor/instruction_set.png",
+        alt: "Instruction and control-signal reference table for the illustrated datapath",
+      },
+    ],
+
+    subprojects: [
+      {
+        title: "Processor Datapath",
+        description:
+          "Implemented a 32-bit ALU, 32-register file, program counter, immediate generator, and separate instruction and data memories.",
+      },
+
+      {
+        title: "Instruction Decode & Control",
+        description:
+          "Designed instruction decoding and control logic to coordinate arithmetic operations, register access, memory operations, and program execution within a single-cycle architecture.",
+      },
+    ],
+  },
+
+  {
+    id: "bare-metal-snake-game",
+    tier: "secondary",
+    status: "completed",
+    title: "Bare-Metal Snake Game",
+
+    image: "/images/projects/bare-metal-snake-game/snake_cover.png",
+    imageAlt: "Pixel-art Snake cover with a green snake and red food on a dark grid",
+
+    summary:
+      "Interrupt-driven Snake game developed in bare-metal C for the Nios V RISC-V platform, using direct VGA rendering and memory-mapped hardware peripherals.",
+
+    skills: [
+      "C",
+      "RISC-V Assembly",
+      "Bare-Metal",
+      "Interrupts",
+      "MMIO",
+      "FPGA",
+      "Data Structures",
+    ],
+
+    extraPic: [
+      {
+        src: "/images/projects/bare-metal-snake-game/snake_cpulator.png",
+        alt: "Bare-metal Snake running in CPUlator with the VGA output visible",
+      },
+    ],
+
+    subprojects: [
+      {
+        title: "Bare-Metal Programming & Interrupts",
+        description:
+          "Configured RISC-V control and status registers, machine-mode trap handling, and hardware timer and GPIO interrupt service routines to manage game timing and player input without an operating system.",
+      },
+
+      {
+        title: "Graphics & Hardware Interaction",
+        description:
+          "Rendered the game directly to a memory-mapped VGA framebuffer, maintained snake state using a circular buffer, and interfaced with pushbuttons, switches, LEDs, and seven-segment displays.",
+      },
+    ],
+  },
+
   {
     id: "ubc-rocket-ulysses-gcs",
     tier: "secondary",
@@ -415,155 +490,37 @@ export const projects = [
     imageAlt: "Ulysses ground control station with telemetry and configuration panels",
 
     summary:
-      "I developed Ulysses, a C++/Qt 6 ground control station for UBC Rocket's thrust-vectoring vehicle, bringing together real-time telemetry, radio communication, vehicle configuration, and flight diagnostics. The application combines a C++ backend for serial communication and packet processing with a modular QML interface featuring dedicated flight, tuning, mapping, and diagnostics views. I also worked on CMake-based builds and Linux packaging to make the application easier to deploy and use during testing.",
-
-    compactSummary:
-      "A C++/Qt 6 ground control station for UBC Rocket's thrust-vectoring vehicle, featuring real-time telemetry, interactive 3D visualization, radio communication, PID tuning, and flight-data logging.",
+      "C++/Qt 6 ground control station for UBC Rocket, integrating real-time telemetry, interactive rocket visualization, radio communication, PID tuning, and flight diagnostics.",
 
     skills: [
       "C++",
-      "Qt 6 / QML",
+      "Qt 6/QML",
+      "Serial Communication",
+      "Protocol Buffers",
+      "COBS",
       "CMake",
-      "ProtoBuf",
       "Linux Deployment",
     ],
 
     github: "https://github.com/UBC-Rocket/thrust_vectoring_consolidated/tree/main/embedded-software/ground-station",
 
-    detailsLayout: "two-column-grid",
-
     subprojects: [
       {
         title: "Telemetry & Visualization",
         description:
-          "Implemented real-time telemetry decoding using COBS-framed Protocol Buffers, integrating flight-state, position, attitude, and motor data into interactive QML dashboards. Built 3D rocket orientation visualization, sensor-health alerts, UWB positioning displays, and CSV telemetry logging for post-test analysis.",
+          "Implemented COBS-framed Protocol Buffers decoding and modular QML dashboards for flight state, sensor measurements, and actuator outputs. Developed interactive 3D rocket visualization, sensor-health alerts, UWB positioning displays, and CSV telemetry logging.",
       },
 
       {
-        title: "Communication & Control",
+        title: "Communication & Vehicle Control",
         description:
-          "Developed a Qt SerialPort communication interface supporting RFD900x radio detection, configurable RX/TX channels, and binary command transmission. Integrated flight-state commands, PID gain tuning, vehicle configuration, heartbeat messages, and reusable controller presets to support ground-based testing and control.",
+          "Developed Qt SerialPort interfaces for RFD900x radio communication, configurable RX/TX channels, binary commands, PID tuning, vehicle configuration, heartbeats, and reusable controller presets.",
       },
-    ],
-  },
 
-  {
-    id: "ghost-shell-linux-desktop-environment",
-    tier: "secondary",
-    status: "completed",
-    title: "Ghost Shell - Custom Linux Desktop",
-
-    image: "/images/projects/ghost-shell/ghost-shell-cover.png",
-    imageAlt: "Ghost Shell desktop with Hyprland, Waybar, and Rofi",
-
-    summary:
-      "I built Ghost Shell as a unified Linux desktop configuration rather than a collection of unrelated dotfiles. It brings together the window manager, status bar, notifications, launcher, session controls, lock/idle behavior, terminal, and file manager into one consistent workflow, while keeping the configuration organized and reproducible.",
-
-    compactSummary:
-      "A custom Ubuntu + Hyprland desktop built as a cohesive, reproducible Linux environment with automated configuration, integrated system tools, and a consistent visual design.",
-
-    skills: [
-      "Linux",
-      "systemd",
-      "Hyprland",
-      "Bash",
-      "Kitty",
-      "Wayland",
-    ],
-
-    github: "https://github.com/J1m1-P/rice-config",
-
-    detailsLayout: "two-column-grid",
-
-    subprojects: [
       {
-        title: "Desktop Integration",
+        title: "Build & Deployment",
         description:
-          "Configured a cohesive Hyprland-based desktop using Waybar, SwayNC, Rofi, Hyprlock/Hypridle, Kitty, and Thunar, with shared styling, keyboard-driven workflows, and consistent system controls.",
-      },
-
-      {
-        title: "Configuration & Reliability",
-        description:
-          "Organized the setup as a version-controlled configuration repository with modular configs, symlink-based deployment, setup and validation scripts, and session startup/shutdown handling for desktop services.",
-      },
-    ],
-  },
-
-  {
-    id: "personal-portfolio-website",
-    tier: "secondary",
-    status: "completed",
-    title: "Portfolio Website",
-
-    image: "/images/projects/portfolio/homepage.png",
-    imageAlt: "Portfolio homepage with an engineering introduction and interactive terminal",
-
-    summary:
-      "A responsive, dark-themed portfolio built with React to showcase my engineering work through reusable components, interactive project details, and custom animations. Developed iteratively with Codex assisting implementation and refactoring while I directed the design, content, and interactions.",
-
-    compactSummary:
-      "A responsive, dark-themed portfolio built with React, reusable components, and custom interactive details.",
-
-    skills: [
-      "React",
-      "Three.js",
-      "JavaScript",
-      "Tailwind CSS",
-      "UI/UX Design",
-    ],
-
-    github: "https://github.com/J1m1-P/J1m1-P.github.io",
-    website: "https://j1m1-p.github.io/",
-
-    detailsLayout: "two-column-grid",
-
-    subprojects: [
-      {
-        title: "Design & Interaction",
-        description:
-          "Built a responsive dark-themed portfolio with reusable layouts, expandable project details, and small interactive touches that make the site more interesting to explore.",
-      },
-
-      {
-        title: "AI-Assisted Development",
-        description:
-          "I used Codex extensively to help implement, refactor, and iterate on the site while I directed the design, content, interactions, and overall structure.",
-      },
-    ],
-  },
-
-  {
-    id: "cheems-signal-amplifier",
-    tier: "secondary",
-    status: "completed",
-    title: "Cheems Signal Amplifier",
-
-    image: "/images/projects/cheems-signal-amplifier/cheems-signal-amplifier-cover.jpg",
-    imageAlt: "Custom Cheems-shaped signal amplifier PCB",
-
-    summary:
-      "Designed and built a custom Cheems-shaped signal amplifier PCB as part of a PCB design course. Combined analog circuit design with a playful board outline, focusing on schematic design, component placement, and signal routing while maintaining a functional amplifier circuit.",
-
-    compactSummary:
-      "A custom Cheems-shaped signal amplifier PCB combining analog circuit design with creative PCB layout.",
-
-    skills: [
-      "PCB Design",
-      "Analog Circuit Design",
-      "Schematic Capture",
-      "PCB Layout",
-    ],
-
-    extraPic: [
-      {
-        src: "/images/projects/cheems-signal-amplifier/csa-pcb-layout.png",
-      },
-      {
-        src: "/images/projects/cheems-signal-amplifier/csa-pcb-schematic-1.png",
-      },
-      {
-        src: "/images/projects/cheems-signal-amplifier/csa-pcb-schematic-2.png",
+          "Contributed to CMake-based application builds, Linux packaging, and deployment workflows to support ground-based testing.",
       },
     ],
   },
@@ -578,15 +535,15 @@ export const projects = [
     imageAlt: "Closed-loop DC motor RPM control circuit",
 
     summary:
-      "This project brought together analog feedback control and digital measurement circuitry to regulate a DC motor's rotational speed. The main challenges involved synchronizing digital measurements, converting them into usable analog feedback, and debugging the complete control loop.",
-
-    compactSummary:
-      "Built a mixed-signal, closed-loop DC motor controller using optical RPM feedback and analog PI control to regulate motor speed under varying operating conditions.",
+      "Mixed-signal DC motor controller combining optical RPM measurement, digital counting circuitry, and analog PI feedback to regulate motor speed under varying loads.",
 
     skills: [
-      "Analog & Digital Circuits",
+      "Analog Circuits",
+      "Digital Logic",
       "PI Control",
-      "Digient AD3",
+      "DAC",
+      "Oscilloscope",
+      "Logic Analyzer",
       "WaveForms",
     ],
 
@@ -605,13 +562,123 @@ export const projects = [
       {
         title: "Circuit Design & Feedback Control",
         description:
-          "Implemented optical RPM sensing using a phototransistor and a 10-hole encoder wheel. An 8-bit counter, latch, and R-2R DAC converted the measured pulse count into an analog feedback voltage, which an analog PI controller used to adjust the motor's drive signal.",
+          "Implemented optical RPM sensing using a phototransistor and a 10-hole encoder wheel. An 8-bit counter, latch, and R-2R DAC converted measured pulse counts into analog feedback for the PI controller.",
       },
 
       {
-        title: "Instrumentation & Debugging",
+        title: "Instrumentation & Validation",
         description:
-          "Used Digilent AD3 and WaveForms' Oscilloscope, Logic Analyzer, and Pattern Generator to trace clock, latch, and reset signals, inspect DAC outputs, and identify wiring and timing faults. Evaluated the completed control loop under different RPM setpoints and mechanical loads.",
+          "Used the Digilent Analog Discovery 3 oscilloscope, logic analyzer, and pattern generator to debug clock synchronization, latch/reset timing, DAC outputs, and wiring faults. Evaluated closed-loop behavior across different speed setpoints and mechanical loads.",
+      },
+    ],
+  },
+
+  {
+    id: "ghost-shell-linux-desktop-environment",
+    tier: "secondary",
+    status: "completed",
+    title: "Ghost Shell - Custom Linux Desktop",
+
+    image: "/images/projects/ghost-shell/ghost-shell-cover.png",
+    imageAlt: "Ghost Shell desktop with Hyprland, Waybar, and Rofi",
+
+    summary:
+      "Customized Ubuntu/Hyprland desktop environment with integrated system utilities, modular configuration, automated setup, and systemd-managed background services.",
+
+    skills: [
+      "Linux",
+      "Bash",
+      "systemd",
+      "Hyprland",
+      "Wayland",
+      "Git",
+      "Configuration Management",
+    ],
+
+    github: "https://github.com/J1m1-P/rice-config",
+
+    subprojects: [
+      {
+        title: "Linux Desktop Integration",
+        description:
+          "Integrated Hyprland, Waybar, SwayNC, Rofi, Kitty, Thunar, and Hyprlock/Hypridle into a consistent keyboard-driven desktop, including notifications, session controls, power management, and shared theming.",
+      },
+
+      {
+        title: "Automation & Service Management",
+        description:
+          "Organized modular configurations, symlink-based deployment, Bash setup and validation scripts, and systemd user services. Validated automatic service recovery, process ownership, and startup behavior to prevent duplicate background processes. I used AI assistance extensively on this project.",
+      },
+    ],
+  },
+
+  {
+    id: "cheems-signal-amplifier",
+    tier: "secondary",
+    status: "completed",
+    title: "Cheems Signal Amplifier",
+
+    image: "/images/projects/cheems-signal-amplifier/cheems-signal-amplifier-cover.jpg",
+    imageAlt: "Custom Cheems-shaped signal amplifier PCB",
+
+    summary:
+      "Designed and built a custom Cheems-shaped analog signal amplifier PCB, applying schematic capture, component placement, signal routing, and custom board-outline design.",
+
+    skills: [
+      "PCB Design",
+      "Analog Circuits",
+      "Schematic Capture",
+      "PCB Layout",
+    ],
+
+    extraPic: [
+      {
+        src: "/images/projects/cheems-signal-amplifier/csa-pcb-layout.png",
+      },
+      {
+        src: "/images/projects/cheems-signal-amplifier/csa-pcb-schematic-1.png",
+      },
+      {
+        src: "/images/projects/cheems-signal-amplifier/csa-pcb-schematic-2.png",
+      },
+    ],
+  },
+
+  {
+    id: "personal-portfolio-website",
+    tier: "secondary",
+    status: "completed",
+    title: "Portfolio Website",
+
+    image: "/images/projects/portfolio/homepage.png",
+    imageAlt: "Portfolio homepage with an engineering introduction and interactive terminal",
+
+    summary:
+      "Interactive React portfolio featuring responsive layouts, reusable components, project galleries, custom animations, and an interactive terminal. I directed the design and functionality, using Codex extensively for implementation.",
+
+    skills: [
+      "React",
+      "JavaScript",
+      "Three.js",
+      "Tailwind CSS",
+      "Vite",
+      "UI/UX Design",
+    ],
+
+    github: "https://github.com/J1m1-P/J1m1-P.github.io",
+    website: "https://j1m1-p.github.io/",
+
+    subprojects: [
+      {
+        title: "Design & Interaction",
+        description:
+          "Designed the website's visual hierarchy, navigation, responsive layouts, project interactions, and overall user experience.",
+      },
+
+      {
+        title: "AI-Assisted Development",
+        description:
+          "Used Codex to implement, refactor, and iterate on React components while directing architecture, content, feature requirements, and design decisions.",
       },
     ],
   },
@@ -626,40 +693,37 @@ export const projects = [
     imageAlt: "Three brown bears walking beside a river",
 
     summary:
-      "Built an object-oriented Java image-processing library implementing pixel-level transformations, neighborhood-based filtering, green-screen region detection, and image similarity matching. Wrote a JUnit test suite covering core functionality and edge cases, achieving 92.65% branch coverage.",
-
-    compactSummary:
-      "An object-oriented Java image-processing library with pixel transformations, neighborhood filters, region detection, similarity matching, and 92.65% branch coverage.",
+      "Object-oriented Java image-processing library implementing pixel transformations, neighborhood filters, image similarity matching, and green-screen region detection, with 92.65% branch coverage.",
 
     skills: [
       "Java",
-      "JUnit",
+      "OOP",
       "Image Processing",
       "Algorithms",
-      "OOP",
+      "JUnit",
+      "Unit Testing",
     ],
 
     projectType: "Course Project",
     privateSource: true,
-    detailsLayout: "three-column-grid",
 
     subprojects: [
       {
         title: "Image Processing Algorithms",
         description:
-          "Implemented mirroring, negative transformation, posterization, median-based denoising, neighborhood-based weathering, and block painting through direct pixel and RGB manipulation rather than an external image-processing library.",
+          "Implemented mirroring, negative transformations, posterization, median denoising, neighborhood weathering, and block painting through direct pixel and RGB operations without an external image-processing library.",
       },
 
       {
         title: "Similarity & Region Detection",
         description:
-          "Converted images to grayscale, calculated cosine similarity from pixel intensities, and ranked candidate images by similarity. Also implemented connected-region detection with 8-neighbour connectivity to support green-screen background replacement.",
+          "Implemented grayscale cosine similarity for image matching and eight-neighbour connected-region detection for green-screen background replacement.",
       },
 
       {
-        title: "Testing & Coverage",
+        title: "Software Testing",
         description:
-          "Wrote JUnit 5 tests for expected behavior and edge cases across transformations, filtering, cosine similarity, candidate matching, and green-screen behavior, reaching 92.65% branch coverage and 94.44% line coverage.",
+          "Developed JUnit 5 tests covering transformations, filtering, similarity calculations, and edge cases, achieving 92.65% branch coverage and 94.44% line coverage.",
       },
     ],
   },
@@ -674,41 +738,37 @@ export const projects = [
     imageAlt: "Abstract network of connected nodes representing a graph",
 
     summary:
-      "Built two weighted graph representations behind a common interface and implemented path-cost, minimum-cost path, connected-component, diameter, and center operations. The project achieved 96.46% overall test coverage, including 97.33% branch coverage.",
-
-    compactSummary:
-      "A Java course project implementing weighted graphs with adjacency-list and adjacency-matrix representations, including path analysis, graph metrics, and 97.33% branch coverage.",
+      "Java library implementing weighted undirected graphs through adjacency-list and adjacency-matrix representations, with pathfinding, graph analysis, and 97.33% branch coverage.",
 
     skills: [
       "Java",
       "Data Structures",
       "Graph Algorithms",
-      "JUnit",
       "OOP",
+      "JUnit",
+      "Unit Testing",
     ],
-    visibleSkillCount: 5,
 
     projectType: "Course Project",
     privateSource: true,
-    detailsLayout: "three-column-grid",
 
     subprojects: [
       {
-        title: "Graph Representations",
+        title: "Data Structures & Abstraction",
         description:
-          "Implemented weighted undirected graphs using both adjacency-list and adjacency-matrix representations behind a shared graph interface.",
+          "Implemented adjacency-list and adjacency-matrix representations behind a shared graph interface, applying object-oriented abstraction to graph construction, modification, and queries.",
       },
 
       {
-        title: "Graph Analysis",
+        title: "Graph Algorithms",
         description:
-          "Implemented path-cost and minimum-cost path calculations, connected-component traversal, and graph diameter and center calculations.",
+          "Implemented path-cost calculations, minimum-cost paths, connected-component traversal, graph diameter, and graph center calculations.",
       },
 
       {
-        title: "Testing",
+        title: "Software Testing",
         description:
-          "Wrote JUnit tests for graph construction, modification, queries, and path operations, contributing to 96.46% overall test coverage.",
+          "Developed JUnit tests covering graph construction, modification, queries, and path operations, achieving 96.46% overall test coverage and 97.33% branch coverage.",
       },
     ],
   },

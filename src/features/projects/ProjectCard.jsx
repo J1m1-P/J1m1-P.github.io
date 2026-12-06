@@ -44,10 +44,20 @@ const Subproject = ({ subproject, onProjectNavigate }) => {
   const images = subproject.images ?? [];
 
   return (
-    <article className="subproject-card">
+    <article className={`subproject-card${subproject.fullWidth ? " subproject-card--full-width" : ""}`}>
       <div className="subproject-copy">
         <h3>{subproject.title}</h3>
         <p>{subproject.description}</p>
+        {subproject.metrics?.length > 0 && (
+          <dl className="subproject-metrics">
+            {subproject.metrics.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {(subproject.projectLink || subproject.extraPic?.length > 0) && (
           <div className="subproject-actions">
             {subproject.projectLink && (
@@ -128,10 +138,10 @@ const ProjectCard = ({ project, onProjectNavigate, isExpanded, onToggleDetails }
               type="button"
               aria-expanded={isExpanded}
               aria-controls={detailsId}
-              aria-label={`${isExpanded ? "Collapse" : "Explore"} ${project.title} details`}
+              aria-label={`${isExpanded ? "Hide" : "More"} information about ${project.title}`}
               onClick={onToggleDetails}
             >
-              <span>{isExpanded ? "Hide Details" : "More Details"}</span>
+              <span>{isExpanded ? "Hide Information" : "More Information"}</span>
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="m6 9 6 6 6-6" />
               </svg>

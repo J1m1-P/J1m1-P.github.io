@@ -1072,6 +1072,11 @@ a {
   vertical-align: top;
 }
 
+.subproject-card--full-width {
+  display: block;
+  column-span: all;
+}
+
 .subproject-images {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1120,6 +1125,22 @@ a {
   color: #a9bfd3;
   font-size: 0.9rem;
   line-height: 1.55;
+}
+
+.subproject-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin: 0.8rem 0 0;
+  color: #a9bfd3;
+  font-size: 0.8rem;
+}
+
+.subproject-metrics dd {
+  margin: 0;
+  color: #e6f3ff;
+  font-size: 1.1rem;
+  font-weight: 650;
 }
 
 .subproject-link {
@@ -1683,7 +1704,7 @@ a {
   flex: 1;
   width: 100%;
   min-height: 12rem;
-  grid-template-columns: clamp(8rem, 15vw, 11rem) minmax(0, 1fr);
+  grid-template-columns: clamp(6rem, 15vw, 11rem) minmax(0, 1fr);
   gap: 1.1rem;
   padding: 0.9rem;
 }
@@ -1824,6 +1845,7 @@ a {
 }
 
 .secondary-project-actions {
+  flex-wrap: wrap;
   gap: 0.6rem;
   padding-top: 0.65rem;
 }
@@ -1837,6 +1859,8 @@ a {
 
 .secondary-project-links {
   display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
@@ -1867,7 +1891,7 @@ a {
   padding: 0.3rem 0.2rem;
   font-size: 0.68rem;
   font-weight: 550;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .secondary-project-links a:hover,
@@ -1911,6 +1935,7 @@ a {
 
 .secondary-project-details {
   display: grid;
+  order: 1;
   grid-column: 1 / -1;
   grid-template-rows: 0fr;
   margin-top: 0;
@@ -1967,13 +1992,10 @@ a {
 
 .secondary-project-sections {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--section-columns), minmax(0, 1fr));
+  align-items: start;
   gap: 0.75rem;
-  padding: 0 clamp(1.1rem, 2.2vw, 1.6rem) clamp(1.1rem, 2.2vw, 1.6rem);
-}
-
-.secondary-project-sections--three-column-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: clamp(0.85rem, 1.5vw, 1.25rem);
 }
 
 .secondary-project-section {
@@ -3452,16 +3474,8 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .secondary-project-row--anchor-left .secondary-project-card:nth-child(2) {
-    order: 3;
-  }
-
-  .secondary-project-row--anchor-left .secondary-project-details {
-    order: 2;
-  }
-
-  .secondary-project-row--anchor-right .secondary-project-details {
-    order: 3;
+  .secondary-project-details {
+    order: 0;
   }
 
   .secondary-project-row .secondary-project-card {
@@ -3472,7 +3486,7 @@ a {
     margin-bottom: 0;
   }
 
-  .secondary-project-row--anchor-left .secondary-project-details.is-expanded {
+  .secondary-project-details--anchor-left.is-expanded {
     margin-top: 0;
     margin-bottom: 1.25rem;
   }
