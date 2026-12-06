@@ -10,6 +10,8 @@ import HomePage from "./pages/HomePage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import PersonalPage from "./pages/PersonalPage.jsx";
 
+const showPersonalByDefault = true;
+
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
@@ -72,7 +74,7 @@ const App = () => {
       <LoadingScreen />
       <ScrollToTop />
       <RouteImagePreloader />
-      <SiteHeader personalDiscovered={personalDiscovery !== "hidden"} />
+      <SiteHeader personalDiscovered={showPersonalByDefault || personalDiscovery !== "hidden"} />
       <RouteTransition
         personalDiscovery={personalDiscovery}
         onTransitionComplete={completePersonalTransition}
