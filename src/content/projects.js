@@ -279,6 +279,11 @@ export const projects = [
         type: "video",
       },
       {
+        src: "/images/projects/ulysses-firmware/ulysses-video-4.mp4",
+        alt: "Ulysses prototype demo, video 4",
+        type: "video",
+      },
+      {
         src: "/images/projects/ulysses-firmware/ulysses-pic-1.jpg",
         alt: "Ulysses prototype frame, landing legs, and propeller assembly",
       },
