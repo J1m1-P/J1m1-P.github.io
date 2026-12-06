@@ -36,7 +36,19 @@ Run the repository's static checks with:
 npm run lint
 ```
 
-The project does not currently have an automated test suite.
+Run the terminal command, path, and autocomplete tests with `npm test`.
+
+In the interactive terminal, press Tab to complete command names or paths for
+`ls`, `cat`, `cd`, and `open`. A unique match completes the name; multiple matches
+extend the shared prefix and display matching names below the input. Directories
+end in `/` so you can continue completing nested paths. Relative paths, `/`, and
+`~/` are supported. Use Shift+Tab to move keyboard focus out of the input.
+
+Use `ls -l` for aligned type, size, and name columns, `ls -lh` for readable sizes,
+`ls -a` to include hidden names, or `ls -1` for one name per line. Flags can be
+combined, for example `ls -lah projects/`, and Tab completes flags and paths.
+Sizes describe the virtual files' text content, including files with external
+download links. Run `ls --help` for all listing options.
 
 ## Project structure and maintenance
 

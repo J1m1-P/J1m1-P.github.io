@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { terminal } from "../../content/terminal.js";
+import { completeTerminalInput } from "./terminalCompletion.js";
+import { isFile, resolvePath } from "./terminalFilesystem.js";
+import { listDirectory } from "./terminalLs.js";
 
 const COMMANDS = {
   help: "Show available commands",
-  ls: "List files in a directory",
+  ls: "List files (ls -l: details, -h: readable sizes, -a: hidden, -1: one per line)",
   cd: "Change directory",
   cat: "Read a file",
   open: "Open a file's configured link",
@@ -33,35 +36,17 @@ const createWelcomeEntry = (previousEmote) => {
 };
 
 const pathLabel = (parts) => (parts.length ? `~/${parts.join("/")}` : "~");
-const isFile = (node) => Object.hasOwn(node, "content");
-
-const resolvePath = (input, currentPath) => {
-  const rawParts = input?.startsWith("/")
-    ? input.split("/")
-    : [...currentPath, ...(input || "").split("/")];
-  const parts = [];
-
-  rawParts.forEach((part) => {
-    if (!part || part === "." || part === "~") return;
-    if (part === "..") parts.pop();
-    else parts.push(part);
-  });
-
-  let node = terminal.files;
-  for (const part of parts) {
-    if (isFile(node) || !node[part]) return null;
-    node = node[part];
-  }
-
-  return { node, parts };
-};
 
 const TerminalOutput = ({ result }) => {
   if (!result) return null;
 
   return (
     <div className={result.error ? "terminal-error" : "terminal-output"}>
-      {result.text}
+      {result.listing ? (
+        <pre className="terminal-listing" tabIndex={0} aria-label="Directory listing">
+          {result.text}
+        </pre>
+      ) : result.text}
       {result.url && (
         <>
           {" "}
@@ -83,7 +68,9 @@ const Terminal = () => {
   const [host, setHost] = useState(terminal.host);
   const [history, setHistory] = useState(() => [createWelcomeEntry()]);
   const [input, setInput] = useState("");
+  const [completions, setCompletions] = useState([]);
   const nextId = useRef(1);
+  const completionCursor = useRef(null);
   const inputRef = useRef(null);
   const bodyRef = useRef(null);
 
@@ -105,9 +92,38 @@ const Terminal = () => {
       top: bodyRef.current.scrollHeight,
       behavior: "smooth",
     });
-  }, [history]);
+  }, [history, completions]);
+
+  useLayoutEffect(() => {
+    if (completionCursor.current === null) return;
+    inputRef.current?.setSelectionRange(completionCursor.current, completionCursor.current);
+    completionCursor.current = null;
+  }, [input, completions]);
+
+  const completeInput = (event) => {
+    if (event.key !== "Tab") {
+      setCompletions((items) => items.length ? [] : items);
+      return;
+    }
+    if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+    event.preventDefault();
+    if (event.nativeEvent.isComposing || event.currentTarget.selectionStart !== event.currentTarget.selectionEnd) return;
+
+    const completion = completeTerminalInput({
+      input,
+      cursor: event.currentTarget.selectionStart,
+      currentPath,
+      files: terminal.files,
+      commands: Object.keys(COMMANDS),
+    });
+    setCompletions(completion?.matches ?? []);
+    if (!completion) return;
+    completionCursor.current = completion.cursor;
+    setInput(completion.input);
+  };
 
   const runCommand = (rawCommand) => {
+    setCompletions([]);
     const trimmed = rawCommand.trim();
     if (!trimmed) return;
 
@@ -120,7 +136,7 @@ const Terminal = () => {
         result = {
           text: Object.entries(COMMANDS)
             .map(([name, description]) => `${name.padEnd(7)} ${description}`)
-            .join("\n"),
+            .join("\n") + "\n\nPress Tab to complete commands and paths; matching names appear below.\nUse Shift+Tab to move focus out of the input.",
         };
         break;
       case "pwd":
@@ -137,20 +153,11 @@ const Terminal = () => {
         result = { text: "" };
         break;
       case "ls": {
-        const resolved = resolvePath(argument, currentPath);
-        result = !resolved
-          ? { text: `ls: ${argument}: No such file or directory`, error: true }
-          : isFile(resolved.node)
-            ? { text: argument }
-            : {
-                text: Object.entries(resolved.node)
-                  .map(([name, node]) => `${name}${isFile(node) ? "" : "/"}`)
-                  .join("  "),
-              };
+        result = listDirectory(argument, currentPath, terminal.files);
         break;
       }
       case "cd": {
-        const resolved = resolvePath(argument || "~", currentPath);
+        const resolved = resolvePath(argument || "~", currentPath, terminal.files);
         if (!resolved) {
           result = { text: `cd: ${argument}: No such directory`, error: true };
         } else if (isFile(resolved.node)) {
@@ -163,7 +170,7 @@ const Terminal = () => {
       }
       case "cat":
       case "open": {
-        const resolved = resolvePath(argument, currentPath);
+        const resolved = resolvePath(argument, currentPath, terminal.files);
         if (!argument || !resolved) {
           result = {
             text: `${command}: ${argument || "missing file"}: No such file`,
@@ -262,13 +269,22 @@ const Terminal = () => {
             id="terminal-command"
             ref={inputRef}
             value={input}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={(event) => {
+              setInput(event.target.value);
+              setCompletions([]);
+            }}
+            onKeyDown={completeInput}
+            onClick={() => setCompletions([])}
             autoComplete="off"
             autoCapitalize="none"
             spellCheck="false"
             aria-label="Terminal command"
+            aria-keyshortcuts="Tab"
           />
         </form>
+        <div className="terminal-completions" role="status" aria-live="polite" aria-atomic="true">
+          {completions.join("  ")}
+        </div>
       </div>
 
       <footer className="terminal-suggestions" aria-label="Suggested commands">

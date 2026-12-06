@@ -679,6 +679,20 @@ a {
   text-underline-offset: 0.2em;
 }
 
+.terminal-listing {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  font: inherit;
+}
+
+.terminal-listing:focus-visible {
+  outline: 1px solid #70d6a4;
+  outline-offset: 2px;
+}
+
 .terminal-error {
   margin-top: 0.18rem;
   color: #ff8e8e;
@@ -703,6 +717,16 @@ a {
   color: #fff;
   font: inherit;
   caret-color: #70d6a4;
+}
+
+.terminal-completions {
+  color: #b9cce0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-completions:not(:empty) {
+  margin-top: 0.5rem;
 }
 
 .terminal-suggestions {
