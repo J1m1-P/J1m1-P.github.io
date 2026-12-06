@@ -25,14 +25,12 @@ export const terminal = {
   user: "J1m1",
   host: "Terminal",
   welcome: [
-    `Welcome to my website.`,
+    "Welcome to my website.",
     'Type "help" to see the available commands.\n',
     "Try clicking the cats!",
   ],
   // Add one cat emote per string. Visit Home or click the terminal cat to pick one.
-  catEmotes: [
-    "≽^•⩊•^≼", "≽^-⩊-^≼", "≽^~⩊~^≼"
-  ],
+  catEmotes: ["≽^•⩊•^≼", "≽^-⩊-^≼", "≽^~⩊~^≼"],
   shortcuts: ["help", "cat about.txt", "cd projects/", "ls -l", "clear", "reboot"],
   files: {
     "about.txt": {

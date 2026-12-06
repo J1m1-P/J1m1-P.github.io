@@ -107,7 +107,10 @@ const Terminal = () => {
     }
     if (event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
     event.preventDefault();
-    if (event.nativeEvent.isComposing || event.currentTarget.selectionStart !== event.currentTarget.selectionEnd) return;
+    if (
+      event.nativeEvent.isComposing ||
+      event.currentTarget.selectionStart !== event.currentTarget.selectionEnd
+    ) return;
 
     const completion = completeTerminalInput({
       input,
@@ -134,9 +137,13 @@ const Terminal = () => {
     switch (command.toLowerCase()) {
       case "help":
         result = {
-          text: Object.entries(COMMANDS)
-            .map(([name, description]) => `${name.padEnd(7)} ${description}`)
-            .join("\n") + "\n\nPress Tab to complete commands and paths; matching names appear below.\nUse Shift+Tab to move focus out of the input.",
+          text: [
+            ...Object.entries(COMMANDS)
+              .map(([name, description]) => `${name.padEnd(7)} ${description}`),
+            "",
+            "Press Tab to complete commands and paths; matching names appear below.",
+            "Use Shift+Tab to move focus out of the input.",
+          ].join("\n"),
         };
         break;
       case "pwd":
@@ -229,71 +236,71 @@ const Terminal = () => {
         aria-label="Interactive portfolio terminal"
         onClick={() => inputRef.current?.focus()}
       >
-      <header className="terminal-toolbar">
-        <div className="terminal-controls" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span>
-          {user}@{host}: {pathLabel(currentPath)}
-        </span>
-      </header>
-
-      <div className="terminal-body" ref={bodyRef}>
-        {history.map((entry) => (
-          <div className="terminal-entry" key={entry.id}>
-            {entry.command && (
-              <div>
-                <span className="terminal-prompt">
-                  {entry.user}@{entry.host}:{entry.path}$
-                </span>{" "}
-                {entry.command}
-              </div>
-            )}
-            <TerminalOutput result={entry.result} />
+        <header className="terminal-toolbar">
+          <div className="terminal-controls" aria-hidden="true">
+            <span />
+            <span />
+            <span />
           </div>
-        ))}
+          <span>
+            {user}@{host}: {pathLabel(currentPath)}
+          </span>
+        </header>
 
-        <form
-          className="terminal-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            runCommand(input);
-          }}
-        >
-          <label htmlFor="terminal-command">
-            {user}@{host}:{pathLabel(currentPath)}$
-          </label>
-          <input
-            id="terminal-command"
-            ref={inputRef}
-            value={input}
-            onChange={(event) => {
-              setInput(event.target.value);
-              setCompletions([]);
+        <div className="terminal-body" ref={bodyRef}>
+          {history.map((entry) => (
+            <div className="terminal-entry" key={entry.id}>
+              {entry.command && (
+                <div>
+                  <span className="terminal-prompt">
+                    {entry.user}@{entry.host}:{entry.path}$
+                  </span>{" "}
+                  {entry.command}
+                </div>
+              )}
+              <TerminalOutput result={entry.result} />
+            </div>
+          ))}
+
+          <form
+            className="terminal-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              runCommand(input);
             }}
-            onKeyDown={completeInput}
-            onClick={() => setCompletions([])}
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck="false"
-            aria-label="Terminal command"
-            aria-keyshortcuts="Tab"
-          />
-        </form>
-        <div className="terminal-completions" role="status" aria-live="polite" aria-atomic="true">
-          {completions.join("  ")}
+          >
+            <label htmlFor="terminal-command">
+              {user}@{host}:{pathLabel(currentPath)}$
+            </label>
+            <input
+              id="terminal-command"
+              ref={inputRef}
+              value={input}
+              onChange={(event) => {
+                setInput(event.target.value);
+                setCompletions([]);
+              }}
+              onKeyDown={completeInput}
+              onClick={() => setCompletions([])}
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck="false"
+              aria-label="Terminal command"
+              aria-keyshortcuts="Tab"
+            />
+          </form>
+          <div className="terminal-completions" role="status" aria-live="polite" aria-atomic="true">
+            {completions.join("  ")}
+          </div>
         </div>
-      </div>
 
-      <footer className="terminal-suggestions" aria-label="Suggested commands">
-        {terminal.shortcuts.map((command) => (
-          <button type="button" onClick={() => runCommand(command)} key={command}>
-            {command}
-          </button>
-        ))}
-      </footer>
+        <footer className="terminal-suggestions" aria-label="Suggested commands">
+          {terminal.shortcuts.map((command) => (
+            <button type="button" onClick={() => runCommand(command)} key={command}>
+              {command}
+            </button>
+          ))}
+        </footer>
       </section>
     </div>
   );

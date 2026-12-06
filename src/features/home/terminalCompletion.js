@@ -8,6 +8,7 @@ export const completeTerminalInput = ({ input, cursor, currentPath, files, comma
   const [, leading, command, separator, argument] = input
     .slice(0, cursor)
     .match(/^(\s*)(\S*)(\s+)?([\s\S]*)$/);
+  const commandName = command.toLowerCase();
   let start;
   let end;
   let candidates;
@@ -16,14 +17,14 @@ export const completeTerminalInput = ({ input, cursor, currentPath, files, comma
   if (!separator) {
     start = leading.length;
     end = cursor + input.slice(cursor).match(/^\S*/)[0].length;
-    candidates = commands.filter((name) => name.startsWith(command.toLowerCase())).sort();
+    candidates = commands.filter((name) => name.startsWith(commandName)).sort();
     matches = candidates;
   } else {
-    if (!PATH_COMMANDS.has(command.toLowerCase())) return null;
+    if (!PATH_COMMANDS.has(commandName)) return null;
 
     let path = argument;
     start = cursor - argument.length;
-    if (command.toLowerCase() === "ls") {
+    if (commandName === "ls") {
       const parsed = parseLsArguments(argument);
       const flag = argument.match(/(?:^|\s)(-\S*)$/)?.[1];
       const endOfOptions = flag === "--" &&
@@ -53,13 +54,13 @@ export const completeTerminalInput = ({ input, cursor, currentPath, files, comma
       if (!resolved || isFile(resolved.node)) return null;
 
       const remainingSegment = input.slice(cursor).split("/")[0];
-      const remainingPath = command.toLowerCase() === "ls"
+      const remainingPath = commandName === "ls"
         ? remainingSegment.split(/\s+(?=-)/)[0]
         : remainingSegment;
       end = cursor + remainingPath.trimEnd().length;
       matches = Object.entries(resolved.node)
         .filter(([name, node]) => name.startsWith(namePrefix) &&
-          (command.toLowerCase() !== "cd" || !isFile(node)))
+          (commandName !== "cd" || !isFile(node)))
         .map(([name, node]) => `${name}${isFile(node) ? "" : "/"}`)
         .sort();
       candidates = matches.map((name) => `${directory}${name}`);

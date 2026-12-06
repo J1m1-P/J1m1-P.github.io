@@ -70,7 +70,7 @@ Most routine content updates are intentionally data-driven:
 - Add or edit timeline entries in `src/content/experiences.js`. A commented entry template documents every supported field.
 - Update personal copy, navigation, contact links, testimonials, technology logos, and the resume path in `src/content/site.js`.
 - Store project media under `public/images/projects/<project-name>/` and experience media under `public/images/experience/`. Paths referenced from content files begin with `/images/` and are case-sensitive on GitHub Pages.
-- Replace `public/images/resume/Resume_JimmyPan.pdf` to update the downloadable resume without changing its existing links. If the filename changes, update the single `resume.url` value in `src/content/site.js`.
+- Replace `public/images/resume/Jimmy_Resume.pdf` to update the downloadable resume without changing its existing links. If the filename changes, update the single `resume.url` value in `src/content/site.js`.
 
 Images used across the site start preloading during the initial loading screen,
 including images inside expandable project details. The current page receives
