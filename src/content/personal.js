@@ -2,7 +2,7 @@ import photoDimensions from "virtual:personal-photo-dimensions";
 
 // Add photos from public/images/personal here and keep hover captions short.
 // Dimensions are read automatically from the image files by Vite.
-export const personalPhotos = [
+const photos = [
   {
     src: "/images/personal/great-trek-relay.jpg",
     alt: "Friends posing together at the Great Trek relay",
@@ -78,8 +78,58 @@ export const personalPhotos = [
     alt: "A friend taking a selfie beside someone resting their head on a desk",
     caption: "Caught slacking 😴",
   },
+  {
+    src: "/images/personal/bouldering.jpg",
+    alt: "A climber reaching for a green hold on an indoor bouldering wall",
+    caption: "Bouldering 🧗",
+  },
+  {
+    src: "/images/personal/squirrel.jpg",
+    alt: "A black squirrel eating on the edge of a wooden bench",
+    caption: "Squirrel 🐿️",
+  },
 ].map((photo) => {
   const dimensions = photoDimensions[photo.src];
   if (!dimensions) throw new Error(`Personal photo not found: ${photo.src}`);
   return { ...photo, ...dimensions };
 });
+
+const sessionOrderKey = "personal-photo-order";
+const shuffleGroupSize = 4;
+
+const getSessionPhotoOrder = () => {
+  const photosBySrc = new Map(photos.map((photo) => [photo.src, photo]));
+
+  try {
+    const savedPaths = window.sessionStorage.getItem(sessionOrderKey)?.split("\n") ?? [];
+    if (
+      savedPaths.length === photos.length &&
+      new Set(savedPaths).size === photos.length &&
+      savedPaths.every((src) => photosBySrc.has(src))
+    ) {
+      return savedPaths.map((src) => photosBySrc.get(src));
+    }
+  } catch {
+    // If storage is unavailable, the order still stays fixed until reload.
+  }
+
+  const orderedPhotos = [...photos];
+  // Shuffle nearby photos so each session has some variety without reshuffling the whole wall.
+  for (let start = 0; start < orderedPhotos.length; start += shuffleGroupSize) {
+    const end = Math.min(start + shuffleGroupSize, orderedPhotos.length);
+    for (let index = end - 1; index > start; index -= 1) {
+      const swapIndex = start + Math.floor(Math.random() * (index - start + 1));
+      [orderedPhotos[index], orderedPhotos[swapIndex]] = [orderedPhotos[swapIndex], orderedPhotos[index]];
+    }
+  }
+
+  try {
+    window.sessionStorage.setItem(sessionOrderKey, orderedPhotos.map(({ src }) => src).join("\n"));
+  } catch {
+    // The module still shares this order between the gallery and the preloader.
+  }
+
+  return orderedPhotos;
+};
+
+export const personalPhotos = getSessionPhotoOrder();
