@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import CopyButton from "../components/ui/CopyButton.jsx";
 import CatPersonalTrigger from "../features/contact/CatPersonalTrigger.jsx";
+import HighlightedText from "../components/ui/HighlightedText.jsx";
 import ContactLink from "../features/contact/ContactLink.jsx";
 import { site } from "../content/site.js";
 
@@ -187,7 +188,9 @@ const ContactPage = ({ onPersonalTransitionStarted }) => {
           <header className="page-heading contact-heading">
             <p className="eyebrow">{contactPage.eyebrow}</p>
             <h1 id="contact-title">{contactPage.title}</h1>
-            <p>{contactPage.description}</p>
+            <p>
+              <HighlightedText text={contactPage.description} phrases={contactPage.highlights} />
+            </p>
           </header>
 
         </div>

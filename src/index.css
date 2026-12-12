@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -6,8 +5,6 @@
   --header-max-width: 90rem;
   --page-gutter: clamp(1.25rem, 5vw, 5rem);
   color-scheme: dark;
-  font-family: "Mona Sans", system-ui, sans-serif;
-  font-synthesis: none;
 }
 
 /* Enlarge navigation and non-home pages on Windows, preserving the terminal section. */
@@ -17,12 +14,6 @@ html[data-platform="windows"] main > :is(.standard-page, .projects-page) {
   zoom: var(--page-zoom);
 }
 
-/* Scale rem-based desktop UI while retaining the user's default text size on touch layouts. */
-@media (width > 800px) and (not (pointer: coarse)) {
-  :root {
-    font-size: 90%;
-  }
-}
 
 * {
   box-sizing: border-box;
@@ -69,10 +60,6 @@ a {
 
 .page-heading h1 {
   margin: 0;
-  font-size: clamp(1.85rem, 3.25vw, 3.1rem);
-  font-weight: 650;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
 }
 
 .page-heading h1 {
@@ -88,10 +75,6 @@ a {
 .eyebrow {
   margin: 0 0 0.5rem;
   color: #839cb5;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 /* Entry screen */
@@ -126,13 +109,11 @@ a {
 .loading-content {
   position: relative;
   width: min(32rem, calc(100% - 2.5rem));
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 .loading-command {
   margin: 0 0 1.2rem;
   color: #839cb5;
-  font-size: clamp(0.72rem, 2vw, 0.9rem);
 }
 
 .loading-command span {
@@ -142,11 +123,6 @@ a {
 .loading-name {
   margin: 0 0 1.5rem;
   color: #fff;
-  font-family: "Mona Sans", system-ui, sans-serif;
-  font-size: clamp(2.5rem, 9vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 0.95;
 }
 
 .loading-track {
@@ -171,9 +147,6 @@ a {
   gap: 1rem;
   margin: 0.75rem 0 0;
   color: #839cb5;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* Navigation */
@@ -198,8 +171,6 @@ a {
 
 .site-header .logo {
   color: #d9ecff;
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  font-weight: 700;
 }
 
 .site-header ul {
@@ -217,7 +188,6 @@ a {
   display: block;
   color: #a9b8c7;
   padding: 0.5rem 0.75rem;
-  font-size: 0.95rem;
   transition: color 180ms ease;
 }
 
@@ -400,8 +370,6 @@ a {
   align-items: center;
   gap: 0.5rem;
   color: #b8cce0;
-  font-size: 0.82rem;
-  font-weight: 550;
   transition: color 180ms ease;
 }
 
@@ -468,10 +436,6 @@ a {
 .intro-title {
   position: relative;
   z-index: 2;
-  font-size: clamp(2rem, 4.3vw, 4.25rem);
-  font-weight: 650;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
   pointer-events: none;
 }
 
@@ -540,8 +504,6 @@ a {
   width: min(42rem, 75%);
   margin-top: 2rem;
   color: #d9ecff;
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  line-height: 1.65;
 }
 
 .intro-about p {
@@ -550,12 +512,10 @@ a {
 
 .intro-about p:first-child {
   color: #fff;
-  font-weight: 650;
 }
 
 .intro-about .intro-role {
   color: #fff;
-  font-weight: 600;
 }
 
 .intro-terminal {
@@ -609,9 +569,6 @@ a {
     0 2rem 6rem rgb(0 0 0 / 55%),
     inset 0 0 4rem rgb(56 108 150 / 5%);
   color: #d9ecff;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.86rem;
-  line-height: 1.55;
   cursor: text;
 }
 
@@ -625,7 +582,6 @@ a {
   background: #111820;
   padding: 0.72rem 1rem;
   color: #839cb5;
-  font-size: 0.72rem;
 }
 
 .terminal-toolbar > span {
@@ -672,7 +628,6 @@ a {
 .terminal-prompt,
 .terminal-form label {
   color: #70d6a4;
-  font-weight: 700;
 }
 
 .terminal-output {
@@ -692,7 +647,6 @@ a {
   overflow-x: auto;
   white-space: pre;
   overflow-wrap: normal;
-  font: inherit;
 }
 
 .terminal-listing:focus-visible {
@@ -722,7 +676,6 @@ a {
   outline: 0;
   background: transparent;
   color: #fff;
-  font: inherit;
   caret-color: #70d6a4;
 }
 
@@ -751,8 +704,6 @@ a {
   background: #121c26;
   color: #9fb8d0;
   padding: 0.3rem 0.55rem;
-  font: inherit;
-  font-size: 0.72rem;
   cursor: pointer;
   transition: border-color 160ms ease, color 160ms ease;
 }
@@ -796,7 +747,6 @@ a {
 .cta-button .text {
   z-index: 1;
   color: #000;
-  font-size: 1.05rem;
   transition: all 450ms ease;
 }
 
@@ -849,7 +799,6 @@ a {
   appearance: none;
   color: inherit;
   padding: 0;
-  font: inherit;
   cursor: zoom-in;
 }
 
@@ -881,17 +830,11 @@ a {
 
 .project-content h2 {
   margin: 0;
-  font-size: clamp(1.4rem, 2.4vw, 2rem);
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
 }
 
 .project-content p {
   margin: 1.1rem 0 0;
   color: #afc3d7;
-  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
-  line-height: 1.6;
 }
 
 .project-card-main {
@@ -922,9 +865,6 @@ a {
   border: 1px solid;
   border-radius: 999px;
   padding: 0.2rem 0.5rem;
-  font-size: 0.65rem;
-  font-weight: 600;
-  line-height: 1.3;
   white-space: nowrap;
 }
 
@@ -935,7 +875,6 @@ a {
   transform: translateY(-50%);
   gap: 0.5rem;
   padding: 0.4rem 0.8rem;
-  font-size: 0.85rem;
 }
 
 .project-card .project-status-dot {
@@ -986,7 +925,6 @@ a {
   border-radius: 999px;
   color: #b8cbe0;
   padding: 0.25rem 0.6rem;
-  font-size: 0.75rem;
 }
 
 .project-actions,
@@ -1016,10 +954,6 @@ a {
   background: transparent;
   color: #d9ecff;
   padding: 0.55rem 0.8rem;
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 650;
-  line-height: 1;
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
@@ -1156,16 +1090,11 @@ a {
 .subproject-copy h3 {
   margin: 0;
   color: #e6f3ff;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
-  font-weight: 650;
-  line-height: 1.25;
 }
 
 .subproject-copy p {
   margin: 0.65rem 0 0;
   color: #a9bfd3;
-  font-size: 0.9rem;
-  line-height: 1.55;
 }
 
 .subproject-metrics {
@@ -1174,19 +1103,15 @@ a {
   gap: 0.55rem 1.25rem;
   margin: 0.8rem 0 0;
   color: #a9bfd3;
-  font-size: 0.8rem;
 }
 
 .subproject-metrics dd {
   margin: 0;
   color: #e6f3ff;
-  font-size: 1.1rem;
-  font-weight: 650;
 }
 
 .subproject-link {
   max-width: 100%;
-  line-height: 1.35;
   cursor: pointer;
 }
 
@@ -1291,8 +1216,6 @@ a {
 .page-heading > p:not(.eyebrow) {
   margin: 0;
   color: #afc3d7;
-  font-size: 1.1rem;
-  line-height: 1.65;
 }
 
 .page-heading > p:not(.eyebrow) + p:not(.eyebrow) {
@@ -1374,10 +1297,6 @@ a {
   padding: 3rem clamp(0.75rem, 1.2vw, 1.25rem) clamp(0.75rem, 1.2vw, 1.25rem);
   background: linear-gradient(transparent, rgb(0 0 0 / 82%));
   color: #fff;
-  font-size: clamp(0.85rem, 1vw, 1rem);
-  font-weight: 550;
-  letter-spacing: -0.015em;
-  line-height: 1.4;
   opacity: 0;
   transform: translateY(0.4rem);
   transition: opacity 220ms ease, transform 280ms ease;
@@ -1487,9 +1406,6 @@ a {
 .featured-project-position {
   margin: 0;
   color: #d9ecff;
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
 }
 
 .featured-project-position > span:last-child {
@@ -1687,10 +1603,6 @@ a {
 
 .projects-section-heading h2 {
   margin: 0;
-  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
 }
 
 .more-projects {
@@ -1799,10 +1711,6 @@ a {
 
 .secondary-project-title {
   margin: 0;
-  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
 }
 
 .secondary-project-toggle {
@@ -1816,10 +1724,6 @@ a {
   background: rgb(8 10 13 / 86%);
   color: #c7d9ea;
   padding: 0.25rem 0.35rem 0.25rem 0.65rem;
-  font: inherit;
-  font-size: 0.7rem;
-  font-weight: 650;
-  letter-spacing: 0.025em;
   white-space: nowrap;
   cursor: pointer;
   transition: border-color 180ms ease, background-color 180ms ease,
@@ -1866,8 +1770,6 @@ a {
   margin-top: 0.55rem;
   margin-bottom: 0;
   color: #9fb3c7;
-  font-size: 0.88rem;
-  line-height: 1.48;
 }
 
 .secondary-project-tags {
@@ -1881,8 +1783,6 @@ a {
   border-radius: 999px;
   color: #aabed2;
   padding: 0.2rem 0.5rem;
-  font-size: 0.68rem;
-  line-height: 1.2;
 }
 
 .secondary-project-actions {
@@ -1916,8 +1816,6 @@ a {
   background: rgb(8 10 13 / 86%);
   color: #d9ecff;
   padding: 0.3rem 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 600;
   text-decoration: none;
   transition: border-color 180ms ease, background-color 180ms ease,
     transform 180ms ease;
@@ -1930,8 +1828,6 @@ a {
   gap: 0.35rem;
   color: #8195a8;
   padding: 0.3rem 0.2rem;
-  font-size: 0.68rem;
-  font-weight: 550;
   white-space: normal;
 }
 
@@ -2027,8 +1923,6 @@ a {
   margin: 0;
   color: #afc3d7;
   padding: clamp(1.1rem, 2.2vw, 1.6rem);
-  font-size: 0.95rem;
-  line-height: 1.65;
 }
 
 .secondary-project-sections {
@@ -2050,15 +1944,11 @@ a {
 .secondary-project-section h3 {
   margin: 0;
   color: #e6f3ff;
-  font-size: 1rem;
-  font-weight: 650;
 }
 
 .secondary-project-section p {
   margin: 0.55rem 0 0;
   color: #a9bfd3;
-  font-size: 0.86rem;
-  line-height: 1.55;
 }
 
 .secondary-project-detail-images {
@@ -2107,14 +1997,11 @@ a {
 .project-photo-grid h2 {
   margin: 0;
   color: #e6f3ff;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  line-height: 1.3;
 }
 
 .project-photo-grid > p {
   margin: 0.6rem 0 1.25rem;
   color: #9fb3c7;
-  font-size: 0.85rem;
 }
 
 .project-photo-grid-items {
@@ -2157,7 +2044,6 @@ a {
   background: rgb(0 0 0 / 75%);
   color: #d9ecff;
   padding: 0.3rem 0.6rem;
-  font-size: 0.75rem;
 }
 
 .project-lightbox-viewer {
@@ -2225,8 +2111,6 @@ a {
   justify-self: center;
   margin: 0;
   color: #afc3d7;
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 600px) {
@@ -2407,27 +2291,16 @@ a {
 
 .timeline-card h2 {
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
 }
 
 .timeline-card-heading div > p {
   margin: 0.6rem 0 0;
   color: #d9ecff;
-  font-size: 0.95rem;
-  font-weight: 550;
 }
 
 .timeline-card time {
   flex: none;
   color: #839cb5;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.5;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -2435,8 +2308,6 @@ a {
   max-width: 52rem;
   margin: 1.25rem 0 0;
   color: #afc3d7;
-  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
-  line-height: 1.65;
   white-space: pre-line;
 }
 
@@ -2646,9 +2517,6 @@ a {
   background: transparent;
   color: #70869c;
   padding: 0.3rem 0.45rem;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 650;
   cursor: pointer;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -2693,7 +2561,6 @@ a {
   border: 1px solid #282732;
   background: #0e0e10;
   color: inherit;
-  font: inherit;
   text-align: left;
   cursor: pointer;
 }
@@ -2778,13 +2645,10 @@ a {
 
 .contact-link-copy strong {
   color: #fff;
-  font-size: 1rem;
 }
 
 .contact-link-copy > span {
   color: #839cb5;
-  font-size: 0.82rem;
-  line-height: 1.4;
 }
 
 .contact-link--email .contact-link-copy strong,
@@ -2796,17 +2660,12 @@ a {
 .contact-link-copy .contact-link-value {
   overflow: hidden;
   color: #afc3d7;
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .contact-link--email .contact-link-value {
   color: #d9ecff;
-  font-family: "Mona Sans", system-ui, sans-serif;
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
-  font-weight: 650;
   transition: color 180ms ease;
 }
 
@@ -2959,30 +2818,22 @@ a {
 .testimonial-quote-mark {
   height: 2.1rem;
   color: #34495e;
-  font-family: Georgia, serif;
-  font-size: 3.5rem;
-  line-height: 1;
 }
 
 .testimonial-card blockquote {
   flex: 1;
   margin: 1rem 0 2rem;
   color: #afc3d7;
-  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-  line-height: 1.65;
   white-space: pre-line;
 }
 
 .testimonial-card footer strong {
   color: #fff;
-  font-size: 0.95rem;
 }
 
 .testimonial-card footer p {
   margin: 0.3rem 0 0;
   color: #70869c;
-  font-size: 0.78rem;
-  line-height: 1.45;
 }
 
 @keyframes testimonials-marquee {
@@ -3005,7 +2856,6 @@ a {
   border-top: 1px solid #1c1c21;
   padding-top: 1.2rem;
   color: #70869c;
-  font-size: 0.78rem;
 }
 
 .contact-footer p {
@@ -3017,7 +2867,6 @@ a {
   align-items: center;
   gap: 0.4rem;
   color: #839cb5;
-  font-weight: 650;
   transition: color 180ms ease;
 }
 
@@ -3136,9 +2985,6 @@ a {
   bottom: 0.35rem;
   left: 50%;
   color: #d9ecff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1;
   opacity: 0;
   transform: translate(-50%, 0.35rem);
   transition: opacity 180ms ease, transform 180ms ease;
@@ -3310,8 +3156,6 @@ a {
     background: #fff;
     color: #0e0e10;
     padding: 0.55rem 0.8rem;
-    font-size: 0.8rem;
-    font-weight: 700;
     cursor: pointer;
     list-style: none;
   }
@@ -3337,7 +3181,6 @@ a {
   .mobile-menu nav a {
     padding: 0.8rem 1rem;
     color: #d9ecff;
-    font-size: 0.9rem;
   }
 
   .mobile-menu nav a:hover {
@@ -3430,14 +3273,9 @@ a {
     align-self: start;
   }
 
-  .intro-title {
-    font-size: clamp(1.85rem, 8.4vw, 2.8rem);
-  }
-
   .intro-about {
     width: 100%;
     margin-top: 1.5rem;
-    font-size: 0.98rem;
   }
 
   .intro-about p {
@@ -3452,7 +3290,6 @@ a {
 
   .terminal-panel {
     height: 27rem;
-    font-size: 0.75rem;
   }
 
   .terminal-toolbar {
@@ -3500,7 +3337,6 @@ a {
   .project-expand-button {
     gap: 0.3rem;
     padding-inline: 0.5rem;
-    font-size: 0.78rem;
   }
 
   .project-links img {

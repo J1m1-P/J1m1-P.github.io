@@ -1,4 +1,5 @@
 import { useState } from "react";
+import HighlightedText from "../components/ui/HighlightedText.jsx";
 import PageButton from "../components/ui/PageButton.jsx";
 import { experiences } from "../content/experiences.js";
 import { site } from "../content/site.js";
@@ -56,7 +57,9 @@ const ExperiencePage = () => {
       <header className="page-heading">
         <p className="eyebrow">{site.experience.eyebrow}</p>
         <h1>{site.experience.title}</h1>
-        <p>{site.experience.description}</p>
+        <p>
+          <HighlightedText text={site.experience.description} phrases={site.experience.highlights} />
+        </p>
         <PageButton
           className="experience-contact-button"
           text="View My Contact"

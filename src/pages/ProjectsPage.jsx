@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import HighlightedText from "../components/ui/HighlightedText.jsx";
 import PageButton from "../components/ui/PageButton.jsx";
 import FeaturedProjectCarousel from "../features/projects/FeaturedProjectCarousel.jsx";
 import SecondaryProjectCard, {
@@ -32,7 +33,9 @@ const ProjectsPage = () => {
       <header className="page-heading">
         <p className="eyebrow">{site.projects.pageEyebrow}</p>
         <h1>{site.projects.pageTitle}</h1>
-        <p>{site.projects.pageDescription}</p>
+        <p>
+          <HighlightedText text={site.projects.pageDescription} phrases={site.projects.highlights} />
+        </p>
         <PageButton
           className="projects-experience-button"
           text="View My Experience"

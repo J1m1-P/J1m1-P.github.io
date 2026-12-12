@@ -16,12 +16,14 @@ export const site = {
     titleEnd: "into the Real World",
     greeting: "Hello, I'm Jimmy.",
     role: "3rd Year Engineering Physics (ENPH) @ UBC",
+    highlights: ["Engineering Physics", "UBC"],
     button: "Get to Know Me",
     buttonTo: "/about",
   },
 
   about: {
-    eyebrow: "About",
+    eyebrow: "01 / About",
+    highlights: ["Engineering Physics", "software and hardware", "UBC Rocket Firmware Team"],
     title: "Who I Am",
     description:
       "I'm a third-year Engineering Physics student at UBC with interests in firmware, embedded systems, robotics, and machine learning. I enjoy working at the intersection of software and hardware, understanding how systems work and bringing ideas into the physical world.",
@@ -31,16 +33,22 @@ export const site = {
       "I enjoy working through challenging problems, learning unfamiliar technologies, and collaborating with people who share a curiosity for how things work. I'm always open to new ideas and opportunities, so feel free to reach out!",
   },
 
+  personal: {
+    eyebrow: "05 / Personal",
+  },
+
   projects: {
     // Edit these three values to change the Projects page's small title,
     // main title, and introductory sentence.
-    pageEyebrow: "projects",
+    pageEyebrow: "02 / Projects",
+    highlights: ["Projects teach the rest."],
     pageTitle: "Things I've Built",
     pageDescription: "Courses teach the theory. Projects teach the rest.",
   },
 
   experience: {
-    eyebrow: "Experience",
+    eyebrow: "03 / Experience",
+    highlights: ["What you do matters more."],
     title: "Aside From Projects",
     description:
       "Titles are nice. What you do matters more.",
@@ -53,7 +61,8 @@ export const site = {
    *
    */
   contact: {
-    eyebrow: "Contact",
+    eyebrow: "04 / Contact",
+    highlights: ["firmware, embedded systems, robotics"],
     title: "Let's Connect",
     description:
       "I'm always happy to chat about firmware, embedded systems, robotics, or whatever interesting project you're working on. Feel free to reach out.",

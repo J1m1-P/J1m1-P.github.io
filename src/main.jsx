@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { HashRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./index.css";
+import "./styles/typography.css";
 
 const platform = navigator.userAgentData?.platform ?? navigator.platform;
 if (/^Win/i.test(platform)) {

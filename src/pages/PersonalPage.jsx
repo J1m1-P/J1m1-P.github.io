@@ -1,3 +1,4 @@
+import { site } from "../content/site.js";
 import { personalPhotos } from "../content/personal.js";
 import ProjectImageLightbox from "../features/projects/ProjectImageLightbox.jsx";
 
@@ -5,7 +6,7 @@ const PersonalPage = () => {
   return (
     <section className='standard-page personal-page padding-x-lg'>
       <header className='page-heading'>
-        <p className='eyebrow'>Personal</p>
+        <p className='eyebrow'>{site.personal.eyebrow}</p>
         <h1 id="personal-title">Off the Clock</h1>
         <p>Life outside of engineering.</p>
       </header>
