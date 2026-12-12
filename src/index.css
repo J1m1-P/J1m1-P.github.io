@@ -10,6 +10,13 @@
   font-synthesis: none;
 }
 
+/* Enlarge navigation and non-home pages on Windows, preserving the terminal section. */
+html[data-platform="windows"] .site-header,
+html[data-platform="windows"] main > :is(.standard-page, .projects-page) {
+  --page-zoom: 1.10;
+  zoom: var(--page-zoom);
+}
+
 /* Scale rem-based desktop UI while retaining the user's default text size on touch layouts. */
 @media (width > 800px) and (not (pointer: coarse)) {
   :root {

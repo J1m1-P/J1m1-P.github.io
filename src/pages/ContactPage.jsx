@@ -161,10 +161,12 @@ const ContactPage = ({ onPersonalTransitionStarted }) => {
     requestAnimationFrame(() => {
       const cardBounds = card.getBoundingClientRect();
       const viewportBounds = viewport.getBoundingClientRect();
+      // Bounds include CSS zoom; translateX uses unscaled layout pixels.
+      const layoutScale = parseFloat(getComputedStyle(viewport).getPropertyValue("--page-zoom")) || 1;
       const horizontalOffset =
-        cardBounds.left +
-        cardBounds.width / 2 -
-        (viewportBounds.left + viewportBounds.width / 2);
+        (cardBounds.left +
+          cardBounds.width / 2 -
+          (viewportBounds.left + viewportBounds.width / 2)) / layoutScale;
       const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;

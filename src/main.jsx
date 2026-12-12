@@ -4,6 +4,11 @@ import { HashRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./index.css";
 
+const platform = navigator.userAgentData?.platform ?? navigator.platform;
+if (/^Win/i.test(platform)) {
+  document.documentElement.dataset.platform = "windows";
+}
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <HashRouter>
