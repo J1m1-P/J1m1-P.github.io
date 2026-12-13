@@ -406,6 +406,7 @@ a {
 
 /* Intro */
 .intro {
+  background: #000;
   position: relative;
   display: flex;
   min-height: 100svh;
@@ -413,15 +414,6 @@ a {
   width: 100%;
   overflow: hidden;
   padding-top: clamp(4.75rem, 8svh, 6rem);
-}
-
-.intro-background {
-  position: absolute;
-  inset: 0 auto auto 0;
-  z-index: 0;
-  width: min(70rem, 100%);
-  opacity: 0.7;
-  pointer-events: none;
 }
 
 .intro-layout {
@@ -438,6 +430,8 @@ a {
 }
 
 .intro-copy {
+  position: relative;
+  container-type: inline-size;
   z-index: 2;
   width: 100%;
   min-width: 0;
@@ -446,88 +440,31 @@ a {
 }
 
 .intro-title {
+  width: fit-content;
   position: relative;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.intro-title h1 {
   margin: 0;
 }
 
-.slide {
-  position: absolute;
-  display: inline-block;
-  height: 1.25em;
-  margin-top: -0.06em;
-  padding-inline: 0.24em;
-  overflow: hidden;
-  vertical-align: top;
+.intro-greeting,
+.intro-name {
+  display: block;
+  width: fit-content;
 }
 
-.word-wrapper {
-  display: flex;
-  flex-direction: column;
-  animation: word-slider 14s infinite cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.rotating-word {
-  display: flex;
-  align-items: center;
-  height: 1.25em;
-  gap: 0.18em;
-  white-space: nowrap;
-}
-
-.rotating-word img {
-  width: 0.8em;
-  height: 0.8em;
-  border-radius: 50%;
-  background: #d9ecff;
-  object-fit: contain;
-  padding: 0.12em;
-}
-
-@keyframes word-slider {
-  0%,
-  18% {
-    transform: translateY(0);
-  }
-  25%,
-  43% {
-    transform: translateY(-12.5%);
-  }
-  50%,
-  68% {
-    transform: translateY(-25%);
-  }
-  75%,
-  93% {
-    transform: translateY(-37.5%);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
+.intro-name {
+  position: relative;
+  margin-top: 0.04em;
+  margin-left: -0.03em;
 }
 
 .intro-about {
+  width: fit-content;
   position: relative;
-  z-index: 2;
-  width: min(42rem, 75%);
-  margin-top: 2rem;
-  color: #d9ecff;
+  margin-top: 2.1rem;
 }
 
 .intro-about p {
-  margin: 0 0 0.85rem;
-}
-
-.intro-about p:first-child {
-  color: #fff;
-}
-
-.intro-about .intro-role {
-  color: #fff;
+  margin: 0 0 1.6rem;
 }
 
 .intro-terminal {
@@ -3115,10 +3052,6 @@ a {
 
   .intro-copy {
     width: 100%;
-  }
-
-  .intro-about {
-    width: min(42rem, 100%);
   }
 
   .intro-terminal {

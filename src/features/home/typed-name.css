@@ -1,0 +1,79 @@
+.name-entry {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the complete heading accessible and reserve its exact footprint. */
+  .name-reserve {
+    opacity: 0;
+  }
+
+  .name-entry {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .name-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 0.35em;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 0.255em;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: #c5ddf1;
+    opacity: 0.46;
+    transition: opacity 110ms ease-out;
+  }
+
+  .name-placeholder.is-typing {
+    opacity: 0;
+  }
+
+  .name-typed {
+    position: relative;
+    display: block;
+    width: fit-content;
+    height: 100%;
+  }
+
+  .name-caret {
+    position: absolute;
+    left: calc(100% + 0.04em);
+    top: 50%;
+    transform: translateY(-50%);
+    height: 0.72em;
+    width: max(2px, 0.022em);
+    background: #c5ddf1;
+    transition: height 100ms ease;
+    opacity: 0;
+    animation: caret-arrive 340ms 400ms 2 forwards;
+  }
+
+  .name-placeholder:not(.is-typing) + .name-typed .name-caret {
+    height: 0.29em;
+  }
+
+  .name-caret.is-complete {
+    left: 100%;
+    opacity: 1;
+    animation: caret-blink 220ms 2, caret-dismiss 110ms 440ms forwards;
+  }
+
+  @keyframes caret-arrive {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes caret-blink {
+    0%, 100% { opacity: 1; }
+    40%, 60% { opacity: 0; }
+  }
+
+  @keyframes caret-dismiss {
+    to { opacity: 0; }
+  }
+}

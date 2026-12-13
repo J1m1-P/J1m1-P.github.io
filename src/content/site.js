@@ -12,9 +12,8 @@ export const site = {
   name: "Jimmy Pan",
 
   intro: {
-    titleStart: "Bringing",
-    titleEnd: "into the Real World",
-    greeting: "Hello, I'm Jimmy.",
+    greeting: "Hi, I’m",
+    name: "Jimmy",
     role: "3rd Year Engineering Physics (ENPH) @ UBC",
     button: "Get to Know Me",
     buttonTo: "/about",
@@ -135,13 +134,6 @@ export const navLinks = [
   { name: "Projects", to: "/projects" },
   { name: "Experience", to: "/experience" },
   { name: "Contact", to: "/contact" },
-];
-
-export const introWords = [
-  { text: "Ideas", image: "/images/home/intro/ideas.svg" },
-  { text: "Theory", image: "/images/home/intro/theory.svg" },
-  { text: "Systems", image: "/images/home/intro/systems.svg" },
-  { text: "Code", image: "/images/home/intro/code.svg" },
 ];
 
 export const skillLogos = [

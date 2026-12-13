@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import LoadingScreen from "./components/layout/LoadingScreen.jsx";
 import RouteImagePreloader from "./components/layout/RouteImagePreloader.jsx";
@@ -60,6 +60,8 @@ const RouteTransition = ({ personalDiscovery, onTransitionComplete }) => {
 };
 
 const App = () => {
+  const [loading, setLoading] = useState(true);
+  const finishLoading = useCallback(() => setLoading(false), []);
   const [personalDiscovery, setPersonalDiscovery] = useState("hidden");
   const completePersonalTransition = (arrivedAtPersonal) => {
     setPersonalDiscovery((current) =>
@@ -71,7 +73,7 @@ const App = () => {
 
   return (
     <>
-      <LoadingScreen />
+      {loading && <LoadingScreen onFinish={finishLoading} />}
       <ScrollToTop />
       <RouteImagePreloader />
       <SiteHeader personalDiscovered={showPersonalByDefault || personalDiscovery !== "hidden"} />
@@ -81,7 +83,7 @@ const App = () => {
       />
       <main>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage loading={loading} />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/experience" element={<ExperiencePage />} />

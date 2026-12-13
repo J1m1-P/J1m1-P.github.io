@@ -33,9 +33,8 @@ const LOADING_TIMINGS = {
 const randomBetween = ([minimum, maximum]) =>
   minimum + Math.random() * (maximum - minimum + 1);
 
-const LoadingScreen = () => {
+const LoadingScreen = ({ onFinish }) => {
   const [isExiting, setIsExiting] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -57,7 +56,7 @@ const LoadingScreen = () => {
     const { duration, progress, completion, reducedMotion: reduced } = LOADING_TIMINGS;
     const finish = () => {
       document.body.style.overflow = previousOverflow;
-      setIsVisible(false);
+      onFinish();
     };
 
     if (reducedMotion) {
@@ -95,9 +94,7 @@ const LoadingScreen = () => {
       timers.forEach((timer) => window.clearTimeout(timer));
       document.body.style.overflow = previousOverflow;
     };
-  }, []);
-
-  if (!isVisible) return null;
+  }, [onFinish]);
 
   return (
     <div

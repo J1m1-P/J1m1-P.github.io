@@ -7,8 +7,6 @@
 
   --type-scale: 1.04;
 
-  --type-hero: calc(clamp(2rem, 4.2vw, 4.1rem) * var(--type-scale));
-  --type-hero-mobile: calc(clamp(1.75rem, 8vw, 2.7rem) * var(--type-scale));
   --type-page-title: calc(clamp(1.85rem, 3.25vw, 3.1rem) * var(--type-scale));
   --type-section-title: calc(clamp(1.55rem, 2.5vw, 2.2rem) * var(--type-scale));
   --type-project-title: calc(clamp(1.4rem, 2.4vw, 2rem) * var(--type-scale));
@@ -88,17 +86,9 @@ html[data-platform="windows"] :is(.site-header, .standard-page, .projects-page) 
   font-weight: 550;
 }
 
-.intro-title {
-  line-height: 1.12;
-}
-
 .intro-about {
   font-size: calc(clamp(1rem, 1.5vw, 1.2rem) * var(--type-scale));
   line-height: 1.65;
-}
-
-.intro-about p:first-child {
-  font-weight: 650;
 }
 
 .terminal-panel {
@@ -335,10 +325,6 @@ html[data-platform="windows"] :is(.site-header, .standard-page, .projects-page) 
 
 @media (max-width: 720px) {
 
-  .intro-title {
-    font-size: var(--type-hero-mobile);
-  }
-
   .intro-about {
     font-size: calc(0.98rem * var(--type-scale));
   }
@@ -378,7 +364,6 @@ h1, h2, h3, h4, h5, h6 {
 h1, h2, h3, h4, h5, h6,
 .site-header .logo,
 .loading-name,
-.intro-greeting,
 .site-header nav,
 .mobile-menu summary,
 .cta-button,
@@ -411,10 +396,19 @@ time,
   line-height: 1.08;
 }
 
-.intro-title {
-  font-size: var(--type-hero);
+.intro-greeting {
+  color: #c5ddf1;
+  font-family: var(--font-accent);
+  font-size: clamp(1.6rem, 5.7cqi, 2.65rem);
+  font-weight: var(--weight-accent);
+  line-height: 1.1;
+}
+
+.intro-name {
+  font-size: min(22cqi, 10rem);
   font-weight: var(--weight-heading);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.055em;
+  line-height: 1;
 }
 
 .site-header .logo {
@@ -446,12 +440,6 @@ time,
 .page-heading > .eyebrow + h1 + p {
   font-size: var(--type-lead);
   line-height: 1.7;
-}
-
-.intro-about .intro-greeting {
-  font-size: 1.15em;
-  font-weight: var(--weight-heading);
-  letter-spacing: -0.025em;
 }
 
 .intro-about .intro-role {
@@ -528,11 +516,4 @@ time,
 
 .terminal-panel {
   font-variant-ligatures: none;
-}
-
-/* Keep the existing compact mobile hero and animated word height. */
-@media (max-width: 720px) {
-  .intro-title {
-    font-size: var(--type-hero-mobile);
-  }
 }

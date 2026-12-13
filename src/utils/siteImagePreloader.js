@@ -2,13 +2,11 @@ import { experiences } from "../content/experiences.js";
 import { personalCats } from "../content/cats.js";
 import { personalPhotos } from "../content/personal.js";
 import { projects } from "../content/projects.js";
-import { introWords, skillLogos } from "../content/site.js";
+import { skillLogos } from "../content/site.js";
 import { preloadImages } from "./imagePreloader.js";
 import { isVideoMedia } from "./projectMedia.js";
 
 const homeImages = [
-  "/images/home/background.png",
-  ...introWords.map(({ image }) => image),
   "/images/cats/protected/white-lying.png",
   "/images/cats/protected/calico-lying.png",
   "/images/cats/protected/gray-lying.png",

@@ -1,38 +1,21 @@
 import PageButton from "../../components/ui/PageButton.jsx";
-import { introWords, site } from "../../content/site.js";
+import { site } from "../../content/site.js";
+import TypedName from "./TypedName.jsx";
 import Terminal from "./Terminal.jsx";
 
-const IntroSection = () => {
-  const words = [...introWords, ...introWords];
-
+const IntroSection = ({ loading }) => {
   return (
     <section id="intro" className="intro">
-      <img className="intro-background" src="/images/home/background.png" alt="" />
-
       <div className="intro-layout">
         <header id="about" className="intro-copy">
-          <div
-            className="intro-title"
-            aria-label={`${site.intro.titleStart} ideas ${site.intro.titleEnd}`}
-          >
-            <h1>
-              {site.intro.titleStart}
-              <span className="slide" aria-hidden="true">
-                <span className="word-wrapper">
-                  {words.map((word, index) => (
-                    <span className="rotating-word" key={`${word.text}-${index}`}>
-                      <img src={word.image} alt="" />
-                      <span>{word.text}</span>
-                    </span>
-                  ))}
-                </span>
-              </span>
-            </h1>
-            <h1>{site.intro.titleEnd}</h1>
-          </div>
+          <h1 className="intro-title">
+            <span className="intro-greeting">{site.intro.greeting}</span>{" "}
+            <span className="intro-name">
+              <TypedName loading={loading} name={site.intro.name} />
+            </span>
+          </h1>
 
           <div className="intro-about">
-            <p className="intro-greeting">{site.intro.greeting}</p>
             <p className="intro-role">{site.intro.role}</p>
             <PageButton
               className="intro-cta"
