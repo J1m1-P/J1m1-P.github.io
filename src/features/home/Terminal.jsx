@@ -67,6 +67,7 @@ const Terminal = () => {
   const [user, setUser] = useState(terminal.user);
   const [host, setHost] = useState(terminal.host);
   const [history, setHistory] = useState(() => [createWelcomeEntry()]);
+  const lastEntry = history.at(-1);
   const [input, setInput] = useState("");
   const [completions, setCompletions] = useState([]);
   const nextId = useRef(1);
@@ -237,13 +238,15 @@ const Terminal = () => {
         onClick={() => inputRef.current?.focus()}
       >
         <header className="terminal-toolbar">
-          <div className="terminal-controls" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <span>
+          <svg className="terminal-icon" viewBox="0 0 20 16" aria-hidden="true">
+            <path d="m2 3 5 5-5 5m7 0h9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+          <span className="terminal-title">
             {user}@{host}: {pathLabel(currentPath)}
+          </span>
+          <span className="terminal-ready" aria-hidden="true">
+            <span key={lastEntry?.id} className="terminal-led" data-active={!!lastEntry?.command} />
+            <span>SYS_READY</span>
           </span>
         </header>
 
@@ -294,12 +297,16 @@ const Terminal = () => {
           </div>
         </div>
 
-        <footer className="terminal-suggestions" aria-label="Suggested commands">
+        <div className="terminal-suggestions" role="group" aria-label="Suggested commands">
           {terminal.shortcuts.map((command) => (
             <button type="button" onClick={() => runCommand(command)} key={command}>
               {command}
             </button>
           ))}
+        </div>
+        <footer className="terminal-status" aria-hidden="true">
+          <span>UTF-8</span>
+          <span>REV_01</span>
         </footer>
       </section>
     </div>
