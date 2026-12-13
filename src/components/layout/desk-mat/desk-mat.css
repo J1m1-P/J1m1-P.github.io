@@ -27,7 +27,7 @@ main {
   display: block;
   font: 10px monospace;
   letter-spacing: 1px;
-  opacity: var(--mat-opacity);
+  opacity: calc(var(--mat-opacity) * 1.50);
 }
 
 .desk-mat--quiet {
