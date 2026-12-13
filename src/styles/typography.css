@@ -25,7 +25,6 @@
   --leading-body: 1.65;
   --tracking-heading: -0.03em;
   --tracking-label: 0.1em;
-  --text-emphasis: #d9ecff;
   --text-label: #9fb3c7;
   --text-heading: #f7fbff;
 }
@@ -462,11 +461,6 @@ time,
 .intro-about .intro-role {
   color: #afc3d7;
   font-weight: 400;
-}
-
-.text-highlight {
-  color: var(--text-emphasis);
-  font-weight: var(--weight-medium);
 }
 
 .projects-section-heading h2 {

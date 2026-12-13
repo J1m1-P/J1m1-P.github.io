@@ -1,4 +1,3 @@
-import HighlightedText from "../../components/ui/HighlightedText.jsx";
 import PageButton from "../../components/ui/PageButton.jsx";
 import { introWords, site } from "../../content/site.js";
 import Terminal from "./Terminal.jsx";
@@ -34,9 +33,7 @@ const IntroSection = () => {
 
           <div className="intro-about">
             <p className="intro-greeting">{site.intro.greeting}</p>
-            <p className="intro-role">
-              <HighlightedText text={site.intro.role} phrases={site.intro.highlights} />
-            </p>
+            <p className="intro-role">{site.intro.role}</p>
             <PageButton
               className="intro-cta"
               text={site.intro.button}
