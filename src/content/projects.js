@@ -12,6 +12,7 @@
  * title and a short description. Add `projectLink: { projectId, label }` to
  * link to another project on this page. Add `images: [{ src, alt }, { src, alt }]`
  * to show two photos side by side; one image or no images also works.
+ * Project cards and featured subprojects accept `metrics: [{ value, label }]`.
  * Featured and secondary projects, plus each subproject, can add
  * `extraPic: [{ src, alt }]` for a View More gallery button. Videos are supported
  * too: `{ src: "/images/projects/project-folder/demo.mp4", alt: "Demo", type: "video" }`.
@@ -29,13 +30,16 @@ export const projects = [
     image: "/images/projects/crabby/crabby-cover.png",
 
     summary:
-      "Autonomous competition robot built around two ESP32-S3s and a Raspberry Pi, with custom electronics, omnidirectional motion, optical odometry, and computer vision. I led embedded firmware development and contributed to electronics, controls, and integration. Our team placed third in UBC Engineering Physics' competition despite outscoring second place, with the only robot capable of completing all five tasks.",
+      "Autonomous competition robot powered by two ESP32-S3s and a Raspberry Pi. I led embedded firmware development, contributed to custom electronics and motion control, and integrated the robot's autonomous subsystems.",
+    metrics: [
+      { value: "3rd Overall", label: "UBC Engineering Physics Robot Competition" },
+      { value: "5/5 Tasks", label: "Only robot capable of completing all five competition tasks" },
+      { value: "4 Custom PCBs", label: "Designed, assembled, and validated" },
+    ],
 
     skills: [
       "C/C++",
       "Embedded Systems",
-      "ESP32-S3",
-      "Raspberry Pi",
       "Control Systems",
       "Computer Vision",
       "PCB Design",
@@ -108,19 +112,19 @@ export const projects = [
         title: "Firmware & Autonomous Control",
         fullWidth: true,
         description:
-          "I developed modular C/C++ drivers for DC motors, stepper motors, encoders, servos, and tape-following sensors, integrating PWM, SPI optical sensors, I2C ToF sensors, and LiDAR libraries. I also developed a non-blocking task-sequencing framework that separated autonomous behavior from hardware operations, allowing the team to independently tune and modify competition tasks.",
+          "Developed modular drivers for motors, encoders, servos, and sensors, alongside a non-blocking task-sequencing framework that simplified autonomous behavior development and tuning.",
       },
 
       {
         title: "Inter-Processor Communication",
         description:
-          "I designed a custom binary UART protocol connecting two ESP32-S3s and a Raspberry Pi. Packets used a two-byte magic header, payload length, command ID, and checksum. Non-blocking parsing, packet validation, and retransmission supported reliable exchange of commands, sensor measurements, and vision detections.",
+          "Designed a custom binary UART protocol connecting two ESP32-S3s and a Raspberry Pi, with non-blocking parsing, packet validation, checksum verification, and retransmission.",
       },
 
       {
         title: "PCB Design & Hardware Validation",
         description:
-          "I designed, assembled, and validated four custom PCBs for power distribution, motor-control logic, tape sensing, and H-bridge motor driving. Using oscilloscopes, logic analyzers, and module-level and integration tests, I diagnosed PWM initialization, active-brake behavior, communication timing, and electrical faults.",
+          "Designed and validated four custom PCBs for power distribution, motor control, and sensing. Diagnosed electrical faults, PWM initialization issues, and communication timing using oscilloscopes and logic analyzers.",
         images: [
           {
             src: "/images/projects/crabby/pcb/crabby-pcb-schematic-1.png",
@@ -217,13 +221,13 @@ export const projects = [
       {
         title: "Motion Control & Optical Odometry",
         description:
-          "Our team developed a four-wheel omnidirectional drivetrain with a 30-degree wheel bias for improved ramp-climbing torque. Two PMW3610 optical sensors estimated relative motion and heading without an IMU. I contributed to sensor drivers, closed-loop motor control, and firmware integration.",
+          "Contributed to closed-loop motor control and optical odometry using two PMW3610 sensors to estimate relative motion and heading without an IMU.",
       },
 
       {
         title: "Computer Vision",
         description:
-          "A teammate and I developed a YOLO-based vision pipeline on the Raspberry Pi, communicating target detections to the embedded controllers for autonomous task execution.",
+          "Co-developed a YOLO-based vision pipeline on the Raspberry Pi, communicating target detections to embedded controllers for autonomous task execution.",
         metrics: [
           { label: "Precision", value: "99.9%" },
           { label: "Recall", value: "98.1%" },
@@ -248,12 +252,15 @@ export const projects = [
     image: "/images/projects/ulysses-firmware/ulysses-firmware-cover.jpg",
 
     summary:
-      "Ulysses is the dual-core STM32H745 flight-control firmware for UBC Rocket's experimental thrust-vectoring rocket. As Firmware Lead, I co-lead a nine-member firmware team, guide the modernization of our FreeRTOS-based architecture, and contribute to hardware drivers, communication protocols, system integration, and development infrastructure.",
+      "Dual-core STM32H745 flight-control firmware for UBC Rocket's experimental thrust-vectoring vehicle. I co-lead firmware development, focusing on real-time architecture, peripheral drivers, communication protocols, and system integration.",
+    metrics: [
+      { value: "9 Members", label: "Firmware team co-lead" },
+      { value: "Dual-Core", label: "ARM Cortex-M7 and Cortex-M4" },
+      { value: "FreeRTOS", label: "Real-time firmware architecture" },
+    ],
 
     skills: [
       "C/C++",
-      "STM32H745",
-      "FreeRTOS",
       "Embedded Systems",
       "Sensor Fusion",
       "CMake",
@@ -305,7 +312,7 @@ export const projects = [
       {
         title: "Firmware Architecture & Leadership",
         description:
-          "As Firmware Co-Lead, I co-lead a nine-member team modernizing the dual-core STM32H745 FreeRTOS firmware. I define module boundaries, review hardware abstraction and service interfaces, coordinate legacy functionality migration, and guide real-time task and inter-core communication architecture alongside Controls and Avionics.",
+          "Co-lead a nine-member firmware team, defining module boundaries, reviewing software interfaces, coordinating development, and guiding real-time architecture and inter-core communication.",
         images: [
           {
             src: "/images/projects/ulysses-firmware/architecture.png",
@@ -316,7 +323,7 @@ export const projects = [
       {
         title: "Peripheral & Device Drivers",
         description:
-          "I implemented asynchronous, interrupt-driven I2C from scratch, developed a generic IMU driver interface supporting synchronous and asynchronous sensor acquisition, refactored servo drivers, developed PWM actuator control, and contributed to early DShot communication. I also review SPI/UART drivers, STM32 clock configurations, peripheral registers, interrupts, DMA, bus arbitration, concurrency, and hardware integration.",
+          "Implemented asynchronous, interrupt-driven I²C, developed a generic IMU interface, refactored servo drivers, and contributed to PWM and DShot actuator control. Review peripheral drivers, DMA, interrupts, concurrency, and hardware integration.",
         images: [
           {
             src: "/images/projects/ulysses-firmware/mech-design/mech-design-5.png",
@@ -327,7 +334,7 @@ export const projects = [
       {
         title: "Communication & Data Logging",
         description:
-          "I contribute to the redesign of Protocol Buffers schemas for commands, telemetry, device health, and PID configuration, accounting for nanopb and embedded memory constraints. The previous firmware uses RFD900/UART, COBS framing, CRC16, and asynchronous DMA-buffered SD logging with Python decoding tools.",
+          "Contribute to Protocol Buffers schema development for telemetry, commands, device health, and configuration. Work with embedded communication and logging systems using UART, COBS, CRC16, and SD storage.",
         projectLink: {
           projectId: "ubc-rocket-ulysses-gcs",
           label: "View Ground Control Station",
@@ -337,7 +344,7 @@ export const projects = [
       {
         title: "Flight Control & State Estimation",
         description:
-          "I collaborate with the Controls team to integrate PID flight control and Extended Kalman Filter state estimation into the embedded firmware, focusing on the real-time interfaces connecting sensor measurements, state estimation, control algorithms, and actuator outputs.",
+          "Collaborate with the Controls team to integrate PID control and Extended Kalman Filter state estimation, connecting sensor acquisition, estimation, control, and actuator outputs.",
         images: [
           {
             src: "/images/projects/ulysses-firmware/controls-design.png",
@@ -348,7 +355,7 @@ export const projects = [
       {
         title: "Development Infrastructure & Testing",
         description:
-          "I work with CMake, Ninja, ARM embedded toolchains, and GitHub Actions for independent Cortex-M7/M4 Debug and Release builds, automated testing, and formatting checks. I also help establish unit and integration testing practices, coding conventions, structured PR reviews, and technical documentation.",
+          "Maintain dual-core builds using CMake, Ninja, ARM toolchains, and GitHub Actions. Help establish testing practices, coding conventions, technical documentation, and structured code reviews.",
       },
     ],
   },
@@ -364,14 +371,11 @@ export const projects = [
     imageAlt: "Crashy custom FPV quadcopter project",
 
     summary:
-      "Custom STM32H755-based FPV quadcopter developed by a four-person team, with dual-core firmware builds, modular application architecture, and automated CI.",
+      "On a four-person team building an FPV quadcopter, I set up firmware builds and continuous integration for the dual-core STM32H755.",
 
     skills: [
       "C/C++",
-      "STM32H755",
       "ARM Cortex-M",
-      "Dual-Core Firmware",
-      "FreeRTOS (planned)",
       "CMake",
       "GitHub Actions",
       "PCB Design",
@@ -383,13 +387,13 @@ export const projects = [
       {
         title: "Dual-Core Firmware Architecture",
         description:
-          "Established separate Cortex-M7/M4 application builds, startup code, linker scripts, and modular firmware boundaries. The planned FreeRTOS architecture assigns flight-critical control to the M7 and background services to the M4, with IPC between cores.",
+          "I separated the Cortex-M7 and M4 builds, startup code, linker scripts, and application modules. Planned work includes FreeRTOS tasks for flight control on the M7 and background services on the M4, with inter-core communication.",
       },
 
       {
         title: "Development Infrastructure & Electronics",
         description:
-          "Configured CMake Debug/Release presets, ARM GCC cross-compilation, debugging configurations, and GitHub Actions build and formatting checks. Collaborated on component selection for the custom flight-controller PCB.",
+          "I configured CMake Debug and Release presets, ARM GCC cross-compilation, and debugging. I added GitHub Actions build and formatting checks and helped select components for the flight-controller PCB.",
       },
     ],
   },
@@ -404,7 +408,7 @@ export const projects = [
     imageAlt: "DE10-Lite FPGA board with its seven-segment displays lit",
 
     summary:
-      "Single-cycle RV32I processor implemented in SystemVerilog, supporting 13 instructions through a custom datapath and control logic.",
+      "I built a single-cycle processor in SystemVerilog that supports 13 RV32I instructions.",
 
     skills: [
       "SystemVerilog",
@@ -430,13 +434,13 @@ export const projects = [
       {
         title: "Processor Datapath",
         description:
-          "Implemented a 32-bit ALU, 32-register file, program counter, immediate generator, and separate instruction and data memories.",
+          "I connected a 32-bit ALU, a 32-register file, a program counter, and an immediate generator to separate instruction and data memories.",
       },
 
       {
         title: "Instruction Decode & Control",
         description:
-          "Designed instruction decoding and control logic to coordinate arithmetic operations, register access, memory operations, and program execution within a single-cycle architecture.",
+          "I designed the decoder and control logic to select ALU operations, control register and memory access, and update the program counter each cycle.",
       },
     ],
   },
@@ -451,7 +455,7 @@ export const projects = [
     imageAlt: "Pixel-art Snake cover with a green snake and red food on a dark grid",
 
     summary:
-      "Interrupt-driven Snake game developed in bare-metal C for the Nios V RISC-V platform, using direct VGA rendering and memory-mapped hardware peripherals.",
+      "I built Snake in C for the Nios V RISC-V platform using hardware interrupts and direct VGA rendering.",
 
     skills: [
       "C",
@@ -474,13 +478,13 @@ export const projects = [
       {
         title: "Bare-Metal Programming & Interrupts",
         description:
-          "Configured RISC-V control and status registers, machine-mode trap handling, and hardware timer and GPIO interrupt service routines to manage game timing and player input without an operating system.",
+          "I configured RISC-V control and status registers and machine-mode traps. Timer interrupts drive game updates, while GPIO interrupts capture player input.",
       },
 
       {
         title: "Graphics & Hardware Interaction",
         description:
-          "Rendered the game directly to a memory-mapped VGA framebuffer, maintained snake state using a circular buffer, and interfaced with pushbuttons, switches, LEDs, and seven-segment displays.",
+          "I stored the snake in a circular buffer and drew it directly to the memory-mapped VGA framebuffer. I interfaced with pushbuttons, switches, LEDs, and seven-segment displays.",
       },
     ],
   },
@@ -495,7 +499,7 @@ export const projects = [
     imageAlt: "Ulysses ground control station with telemetry and configuration panels",
 
     summary:
-      "C++/Qt 6 ground control station for UBC Rocket, integrating real-time telemetry, interactive rocket visualization, radio communication, PID tuning, and flight diagnostics.",
+      "I developed real-time telemetry dashboards, radio controls, and an interactive 3D rocket view in C++ and Qt 6 for UBC Rocket.",
 
     skills: [
       "C++",
@@ -513,19 +517,19 @@ export const projects = [
       {
         title: "Telemetry & Visualization",
         description:
-          "Implemented COBS-framed Protocol Buffers decoding and modular QML dashboards for flight state, sensor measurements, and actuator outputs. Developed interactive 3D rocket visualization, sensor-health alerts, UWB positioning displays, and CSV telemetry logging.",
+          "I decoded COBS-framed Protocol Buffers and displayed flight state, sensor readings, and actuator outputs in QML. I added sensor-health alerts, UWB positioning, and CSV logging.",
       },
 
       {
         title: "Communication & Vehicle Control",
         description:
-          "Developed Qt SerialPort interfaces for RFD900x radio communication, configurable RX/TX channels, binary commands, PID tuning, vehicle configuration, heartbeats, and reusable controller presets.",
+          "I used Qt SerialPort for RFD900x radio communication, configurable RX/TX channels, binary commands, and heartbeats. I added PID tuning, vehicle configuration, and reusable controller presets.",
       },
 
       {
         title: "Build & Deployment",
         description:
-          "Contributed to CMake-based application builds, Linux packaging, and deployment workflows to support ground-based testing.",
+          "I contributed to CMake builds, Linux packaging, and deployment for ground testing.",
       },
     ],
   },
@@ -540,7 +544,7 @@ export const projects = [
     imageAlt: "Closed-loop DC motor RPM control circuit",
 
     summary:
-      "Mixed-signal DC motor controller combining optical RPM measurement, digital counting circuitry, and analog PI feedback to regulate motor speed under varying loads.",
+      "I built a mixed-signal DC motor controller that uses optical RPM measurements and analog PI feedback to regulate speed under changing loads.",
 
     skills: [
       "Analog Circuits",
@@ -567,13 +571,13 @@ export const projects = [
       {
         title: "Circuit Design & Feedback Control",
         description:
-          "Implemented optical RPM sensing using a phototransistor and a 10-hole encoder wheel. An 8-bit counter, latch, and R-2R DAC converted measured pulse counts into analog feedback for the PI controller.",
+          "A phototransistor reads a 10-hole encoder wheel. I converted pulses to an analog feedback signal with an 8-bit counter, a latch, and an R-2R DAC.",
       },
 
       {
         title: "Instrumentation & Validation",
         description:
-          "Used the Digilent Analog Discovery 3 oscilloscope, logic analyzer, and pattern generator to debug clock synchronization, latch/reset timing, DAC outputs, and wiring faults. Evaluated closed-loop behavior across different speed setpoints and mechanical loads.",
+          "I used the Analog Discovery 3 oscilloscope, logic analyzer, and pattern generator to debug clock synchronization, latch/reset timing, DAC output, and wiring. I tested multiple speeds and loads.",
       },
     ],
   },
@@ -588,7 +592,7 @@ export const projects = [
     imageAlt: "Ghost Shell desktop with Hyprland, Waybar, and Rofi",
 
     summary:
-      "Customized Ubuntu/Hyprland desktop environment with integrated system utilities, modular configuration, automated setup, and systemd-managed background services.",
+      "I customized Ubuntu with a keyboard-driven Hyprland desktop and automated setup. I used AI extensively on this project.",
 
     skills: [
       "Linux",
@@ -606,13 +610,13 @@ export const projects = [
       {
         title: "Linux Desktop Integration",
         description:
-          "Integrated Hyprland, Waybar, SwayNC, Rofi, Kitty, Thunar, and Hyprlock/Hypridle into a consistent keyboard-driven desktop, including notifications, session controls, power management, and shared theming.",
+          "I integrated Waybar, SwayNC, Rofi, Kitty, and Thunar with shared themes and shortcuts. I configured Hyprlock and Hypridle for session locking and power management.",
       },
 
       {
         title: "Automation & Service Management",
         description:
-          "Organized modular configurations, symlink-based deployment, Bash setup and validation scripts, and systemd user services. Validated automatic service recovery, process ownership, and startup behavior to prevent duplicate background processes. I used AI assistance extensively on this project.",
+          "I wrote Bash scripts to deploy modular configuration files via symlinks and validate setup. I tested systemd user services for startup, recovery, and process ownership to prevent duplicate processes.",
       },
     ],
   },
@@ -627,7 +631,7 @@ export const projects = [
     imageAlt: "Custom Cheems-shaped signal amplifier PCB",
 
     summary:
-      "Designed and built a custom Cheems-shaped analog signal amplifier PCB, applying schematic capture, component placement, signal routing, and custom board-outline design.",
+      "I designed and built a Cheems-shaped analog amplifier PCB, from schematic capture and the custom board outline to component placement and signal routing.",
 
     skills: [
       "PCB Design",
@@ -659,7 +663,7 @@ export const projects = [
     imageAlt: "Portfolio homepage with an engineering introduction and interactive terminal",
 
     summary:
-      "Interactive React portfolio featuring responsive layouts, reusable components, project galleries, custom animations, and an interactive terminal. I directed the design and functionality, using Codex extensively for implementation.",
+      "I designed this React portfolio around an interactive terminal, responsive project cards, and media galleries.",
 
     skills: [
       "React",
@@ -677,13 +681,13 @@ export const projects = [
       {
         title: "Design & Interaction",
         description:
-          "Designed the website's visual hierarchy, navigation, responsive layouts, project interactions, and overall user experience.",
+          "I planned the navigation, visual hierarchy, responsive layouts, animations, and project expansion behavior.",
       },
 
       {
         title: "AI-Assisted Development",
         description:
-          "Used Codex to implement, refactor, and iterate on React components while directing architecture, content, feature requirements, and design decisions.",
+          "I directed the component architecture, content, and feature requirements and used Codex extensively to implement and refactor React components.",
       },
     ],
   },
@@ -698,7 +702,11 @@ export const projects = [
     imageAlt: "Three brown bears walking beside a river",
 
     summary:
-      "Object-oriented Java image-processing library implementing pixel transformations, neighborhood filters, image similarity matching, and green-screen region detection, with 92.65% branch coverage.",
+      "I built a Java library for pixel transformations, filtering, image matching, and green-screen replacement.",
+    metrics: [
+      { value: "92.65%", label: "Branch coverage" },
+      { value: "94.44%", label: "Line coverage" },
+    ],
 
     skills: [
       "Java",
@@ -706,7 +714,6 @@ export const projects = [
       "Image Processing",
       "Algorithms",
       "JUnit",
-      "Unit Testing",
     ],
 
     projectType: "Course Project",
@@ -716,19 +723,19 @@ export const projects = [
       {
         title: "Image Processing Algorithms",
         description:
-          "Implemented mirroring, negative transformations, posterization, median denoising, neighborhood weathering, and block painting through direct pixel and RGB operations without an external image-processing library.",
+          "I used direct RGB operations for mirroring, negatives, posterization, median denoising, neighborhood weathering, and block painting without an external imaging library.",
       },
 
       {
         title: "Similarity & Region Detection",
         description:
-          "Implemented grayscale cosine similarity for image matching and eight-neighbour connected-region detection for green-screen background replacement.",
+          "I matched grayscale images with cosine similarity and identified green-screen regions using eight-neighbor connectivity.",
       },
 
       {
         title: "Software Testing",
         description:
-          "Developed JUnit 5 tests covering transformations, filtering, similarity calculations, and edge cases, achieving 92.65% branch coverage and 94.44% line coverage.",
+          "I wrote JUnit 5 tests for pixel transformations, filters, similarity calculations, and edge cases.",
       },
     ],
   },
@@ -743,7 +750,11 @@ export const projects = [
     imageAlt: "Abstract network of connected nodes representing a graph",
 
     summary:
-      "Java library implementing weighted undirected graphs through adjacency-list and adjacency-matrix representations, with pathfinding, graph analysis, and 97.33% branch coverage.",
+      "I built a Java library for weighted undirected graphs and pathfinding.",
+    metrics: [
+      { value: "97.33%", label: "Branch coverage" },
+      { value: "96.46%", label: "Overall test coverage" },
+    ],
 
     skills: [
       "Java",
@@ -751,7 +762,6 @@ export const projects = [
       "Graph Algorithms",
       "OOP",
       "JUnit",
-      "Unit Testing",
     ],
 
     projectType: "Course Project",
@@ -761,19 +771,19 @@ export const projects = [
       {
         title: "Data Structures & Abstraction",
         description:
-          "Implemented adjacency-list and adjacency-matrix representations behind a shared graph interface, applying object-oriented abstraction to graph construction, modification, and queries.",
+          "I implemented adjacency lists and adjacency matrices behind a common interface for creating, modifying, and querying graphs.",
       },
 
       {
         title: "Graph Algorithms",
         description:
-          "Implemented path-cost calculations, minimum-cost paths, connected-component traversal, graph diameter, and graph center calculations.",
+          "I implemented path costs, minimum-cost paths, connected-component traversal, and calculations for graph diameter and center.",
       },
 
       {
         title: "Software Testing",
         description:
-          "Developed JUnit tests covering graph construction, modification, queries, and path operations, achieving 96.46% overall test coverage and 97.33% branch coverage.",
+          "I tested construction, updates, queries, and path operations with JUnit.",
       },
     ],
   },

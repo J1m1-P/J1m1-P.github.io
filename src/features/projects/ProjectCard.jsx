@@ -1,3 +1,4 @@
+import { ProjectMetrics } from "./ProjectMetrics.jsx";
 import { useId } from "react";
 import ProjectGalleryButton from "./ProjectGalleryButton.jsx";
 import ProjectImageLightbox from "./ProjectImageLightbox.jsx";
@@ -48,16 +49,7 @@ const Subproject = ({ subproject, onProjectNavigate }) => {
       <div className="subproject-copy">
         <h3>{subproject.title}</h3>
         <p>{subproject.description}</p>
-        {subproject.metrics?.length > 0 && (
-          <dl className="subproject-metrics">
-            {subproject.metrics.map(({ label, value }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <ProjectMetrics metrics={subproject.metrics} label={subproject.title} />
         {(subproject.projectLink || subproject.extraPic?.length > 0) && (
           <div className="subproject-actions">
             {subproject.projectLink && (
@@ -113,6 +105,7 @@ const ProjectCard = ({ project, onProjectNavigate, isExpanded, onToggleDetails }
             <ProjectStatus status={project.status} />
           </div>
           <p>{project.summary}</p>
+          <ProjectMetrics metrics={project.metrics} label="Project highlights" />
         </div>
 
         {project.skills?.length > 0 && (

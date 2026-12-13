@@ -87,7 +87,7 @@ a {
   overflow: hidden;
   background: #050505;
   opacity: 1;
-  transition: opacity 284ms ease;
+  transition: opacity var(--loading-fade-out) ease;
 }
 
 .loading-screen::before {
@@ -99,6 +99,18 @@ a {
     radial-gradient(circle at center, rgb(79 143 189 / 12%), transparent 55%);
   content: "";
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-screen::before,
+  .loading-content {
+    animation: loading-enter var(--loading-fade-in) ease;
+  }
+}
+
+@keyframes loading-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .loading-screen.is-exiting {
@@ -138,7 +150,7 @@ a {
   background: #d9ecff;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 65ms linear;
+  transition: transform var(--loading-bar) linear;
 }
 
 .loading-status {
@@ -833,11 +845,13 @@ a {
 }
 
 .project-content p {
+  max-width: 74ch;
   margin: 1.1rem 0 0;
   color: #afc3d7;
 }
 
 .project-card-main {
+  container-type: inline-size;
   min-width: 0;
   flex: 1 1 auto;
 }
@@ -1097,17 +1111,68 @@ a {
   color: #a9bfd3;
 }
 
-.subproject-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
-  margin: 0.8rem 0 0;
-  color: #a9bfd3;
+.project-card-main,
+.subproject-copy,
+.secondary-project-section {
+  overflow-wrap: anywhere;
 }
 
-.subproject-metrics dd {
+.project-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 0;
+  color: #a9bfd3;
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+.project-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+
+.project-metrics dd {
   margin: 0;
   color: #e6f3ff;
+  font: var(--weight-medium) var(--type-subheading)/1.25 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.secondary-project-content .project-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  margin-top: 0.8rem;
+}
+
+@container (width < 490px) {
+  .project-card-heading {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .project-card .project-status {
+    transform: none;
+  }
+
+  .project-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .project-content .project-metrics div {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .project-metrics dd {
+    grid-area: 1 / 1;
+  }
 }
 
 .subproject-link {
@@ -1136,7 +1201,7 @@ a {
 .projects-page,
 .standard-page {
   min-height: 100svh;
-  padding-top: clamp(8rem, 14vw, 11rem);
+  padding-top: calc(clamp(8rem, 14vw, 11rem) - 2.5rem - 8px);
   padding-bottom: 6rem;
 }
 
@@ -1223,6 +1288,10 @@ a {
 }
 
 /* Personal photo wall */
+.personal-page .page-heading {
+  margin-bottom: calc(3.5rem - 24px);
+}
+
 .personal-gallery {
   --photo-gap: clamp(1rem, 1.7vw, 1.5rem);
   column-count: 4;
@@ -1622,6 +1691,7 @@ a {
 }
 
 .secondary-project-card {
+  container-type: inline-size;
   display: flex;
   position: relative;
   min-width: 0;
@@ -1690,7 +1760,6 @@ a {
 
 .secondary-project-content,
 .secondary-project-heading,
-.secondary-project-summary,
 .secondary-project-tags,
 .secondary-project-actions {
   display: flex;
@@ -2157,6 +2226,10 @@ a {
   border-radius: 0.45rem;
   object-fit: contain;
   box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 45%);
+}
+
+.experience-page .page-heading {
+  margin-bottom: calc(3.5rem - 26px);
 }
 
 .experience-timeline {
@@ -3379,7 +3452,7 @@ a {
     margin-bottom: 1.25rem;
   }
 
-  .secondary-project-compact {
+  .secondary-project-compact:not(.secondary-project-compact--no-image) {
     grid-template-columns: minmax(7.5rem, 34%) minmax(0, 1fr);
   }
 
@@ -3397,9 +3470,11 @@ a {
   .project-links a span[aria-hidden] {
     display: none;
   }
+}
 
-  .secondary-project-compact {
-    grid-template-columns: 1fr;
+@container (width < 400px) {
+  .secondary-project-compact:not(.secondary-project-compact--no-image) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .secondary-project-image {

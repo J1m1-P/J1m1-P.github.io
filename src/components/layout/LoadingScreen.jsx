@@ -3,13 +3,17 @@ import { site } from "../../content/site.js";
 import { preloadSiteImages } from "../../utils/siteImagePreloader.js";
 
 const LOADING_TIMINGS = {
-  // All delays below are measured in milliseconds.
+  // Milliseconds, including the exit fade.
+  duration: 1900,
+  fadeIn: 470,
+  barTransition: 39,
   reducedMotion: {
-    exitDelay: 65, // Time before the reduced-motion screen starts fading out.
-    cleanupDelay: 113, // Time before the reduced-motion screen is removed.
+    exitDelay: 39, // Time before the reduced-motion screen starts fading out.
+    cleanupDelay: 68, // Time before the reduced-motion screen is removed.
   },
   progress: {
-    initialDelay: 41, // Time before the first progress update.
+    // Relative timing weights for the progress animation.
+    initialDelay: 41,
     phases: [
       // `until` is a progress percentage; `step` is percentage points;
       // `delay` is the random wait between progress updates.
@@ -19,11 +23,10 @@ const LOADING_TIMINGS = {
       { until: 99, step: [1, 1], delay: [94, 131] },
     ],
   },
-  readinessTimeout: 2268, // Maximum wait for the page, fonts, and site images.
   completion: {
-    readyDelay: 142, // Time before progress reaches 100%/"Ready".
-    exitDelay: 243, // Time before the loading screen starts fading out.
-    cleanupDelay: 527, // Time before removal; includes the 284 ms CSS fade.
+    holdAt99: 385,
+    readyDuration: 61, // Time at 100% before the fade.
+    fadeDuration: 270,
   },
 };
 
@@ -41,95 +44,54 @@ const LoadingScreen = () => {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     const timers = [];
-    let cancelled = false;
     const schedule = (callback, delay) => {
       const timer = window.setTimeout(callback, delay);
       timers.push(timer);
-      return timer;
     };
 
     document.body.style.overflow = "hidden";
-    // Start all site image requests even when reduced motion skips the intro.
-    // Shared requests remain cached and keep loading after the readiness timeout.
-    const imagesReady = preloadSiteImages();
+    // RouteImagePreloader prioritizes the active page. All requests can
+    // continue in the background after the animation ends.
+    preloadSiteImages();
+
+    const { duration, progress, completion, reducedMotion: reduced } = LOADING_TIMINGS;
+    const finish = () => {
+      document.body.style.overflow = previousOverflow;
+      setIsVisible(false);
+    };
 
     if (reducedMotion) {
       schedule(() => setProgress(100), 0);
-      schedule(
-        () => setIsExiting(true),
-        LOADING_TIMINGS.reducedMotion.exitDelay,
-      );
-      schedule(() => {
-        document.body.style.overflow = previousOverflow;
-        setIsVisible(false);
-      }, LOADING_TIMINGS.reducedMotion.cleanupDelay);
+      schedule(() => setIsExiting(true), reduced.exitDelay);
+      schedule(finish, reduced.cleanupDelay);
     } else {
-      let currentProgress = 0;
-      let pageReady = false;
-      let completionScheduled = false;
+      const exitAt = duration - completion.fadeDuration;
+      const readyAt = exitAt - completion.readyDuration;
+      const progressDuration = readyAt - completion.holdAt99;
 
-      const complete = () => {
-        if (!pageReady || currentProgress < 99 || completionScheduled) return;
-        completionScheduled = true;
-
-        schedule(
-          () => setProgress(100),
-          LOADING_TIMINGS.completion.readyDelay,
-        );
-        schedule(
-          () => setIsExiting(true),
-          LOADING_TIMINGS.completion.exitDelay,
-        );
-        schedule(() => {
-          document.body.style.overflow = previousOverflow;
-          setIsVisible(false);
-        }, LOADING_TIMINGS.completion.cleanupDelay);
-      };
-
-      const advanceProgress = () => {
-        const phase =
-          LOADING_TIMINGS.progress.phases.find(
-            ({ until }) => currentProgress < until,
-          ) ?? LOADING_TIMINGS.progress.phases.at(-1);
-        const step = Math.floor(randomBetween(phase.step));
-        const nextDelay = randomBetween(phase.delay);
-
-        currentProgress = Math.min(99, currentProgress + step);
-        setProgress(currentProgress);
-
-        if (currentProgress < 99) {
-          schedule(advanceProgress, nextDelay);
-        } else {
-          complete();
+      // Fit the random nonlinear steps to the available time without
+      // accumulating drift from chained timers.
+      const steps = [];
+      let elapsed = progress.initialDelay;
+      let value = 0;
+      for (const phase of progress.phases) {
+        while (value < phase.until) {
+          value = Math.min(progress.phases.at(-1).until, value + Math.floor(randomBetween(phase.step)));
+          steps.push({ value, at: elapsed });
+          elapsed += randomBetween(phase.delay);
         }
-      };
+      }
 
-      const windowReady = new Promise((resolve) => {
-        if (document.readyState === "complete") {
-          resolve();
-        } else {
-          window.addEventListener("load", resolve, { once: true });
-        }
-      });
-      const fontsReady = document.fonts?.ready ?? Promise.resolve();
-      const readinessTimeout = new Promise((resolve) =>
-        schedule(resolve, LOADING_TIMINGS.readinessTimeout),
-      );
-
-      Promise.race([
-        Promise.all([windowReady, fontsReady, imagesReady]),
-        readinessTimeout,
-      ]).then(() => {
-        if (cancelled) return;
-        pageReady = true;
-        complete();
-      });
-
-      schedule(advanceProgress, LOADING_TIMINGS.progress.initialDelay);
+      const lastStep = steps.at(-1).at;
+      for (const step of steps) {
+        schedule(() => setProgress(step.value), progressDuration * step.at / lastStep);
+      }
+      schedule(() => setProgress(100), readyAt);
+      schedule(() => setIsExiting(true), exitAt);
+      schedule(finish, duration);
     }
 
     return () => {
-      cancelled = true;
       timers.forEach((timer) => window.clearTimeout(timer));
       document.body.style.overflow = previousOverflow;
     };
@@ -140,6 +102,11 @@ const LoadingScreen = () => {
   return (
     <div
       className={`loading-screen ${isExiting ? "is-exiting" : ""}`}
+      style={{
+        "--loading-fade-in": `${LOADING_TIMINGS.fadeIn}ms`,
+        "--loading-fade-out": `${LOADING_TIMINGS.completion.fadeDuration}ms`,
+        "--loading-bar": `${LOADING_TIMINGS.barTransition}ms`,
+      }}
       role="status"
       aria-label="Loading portfolio"
     >

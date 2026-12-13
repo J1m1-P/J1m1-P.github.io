@@ -9,6 +9,7 @@ const projectFiles = Object.fromEntries(
         project.title,
         "",
         project.summary,
+        ...(project.metrics ?? []).map(({ value, label }) => `${value} — ${label}`),
         "",
         `Skills: ${project.skills?.join(", ") || "Not listed"}`,
       ].join("\n"),

@@ -1,3 +1,4 @@
+import { ProjectMetrics } from "./ProjectMetrics.jsx";
 import useScrollReveal from "../../hooks/useScrollReveal.js";
 import ProjectGalleryButton from "./ProjectGalleryButton.jsx";
 import ProjectImageLightbox from "./ProjectImageLightbox.jsx";
@@ -105,6 +106,7 @@ const SecondaryProjectCard = ({
             <p className="secondary-project-summary">
               {project.compactSummary ?? project.summary}
             </p>
+            <ProjectMetrics metrics={project.metrics} label="Project results" />
           </div>
           {project.skills?.length > 0 && (
             <div className="secondary-project-tags" aria-label="Skills and technologies">

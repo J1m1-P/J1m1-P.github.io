@@ -14,10 +14,22 @@
   --type-project-title: calc(clamp(1.4rem, 2.4vw, 2rem) * var(--type-scale));
   --type-card-title: calc(clamp(1.05rem, 1.7vw, 1.35rem) * var(--type-scale));
   --type-experience-title: calc(clamp(1.25rem, 2.2vw, 1.75rem) * var(--type-scale));
-  --type-body: calc(1rem * var(--type-scale));
-  --type-lead: calc(clamp(1.05rem, 1.2vw, 1.12rem) * var(--type-scale));
-  --type-label: calc(0.8rem * var(--type-scale));
+}
 
+:root,
+html[data-platform="windows"] :is(.site-header, .standard-page, .projects-page) {
+  /* Windows already applies 110% zoom to the header and standard pages. */
+  --reading-unit: 1rem;
+  --type-body: calc(1.025 * var(--reading-unit));
+  --type-secondary: calc(0.96 * var(--reading-unit));
+  --type-caption: calc(0.84 * var(--reading-unit));
+  --type-tag: calc(0.8 * var(--reading-unit));
+  --type-subheading: clamp(calc(1.125 * var(--reading-unit)), 1.4vw, calc(1.25 * var(--reading-unit)));
+  --type-lead: calc(clamp(var(--reading-unit), 1.2vw, 1.12rem) * var(--type-scale));
+  --type-label: var(--type-caption);
+}
+
+:root {
   --weight-heading: 600;
   --weight-medium: 500;
   --weight-accent: 800;
@@ -27,17 +39,14 @@
   --tracking-label: 0.1em;
   --text-label: #9fb3c7;
   --text-heading: #f7fbff;
-}
-/* Component type sizes retain the existing compact density and responsive breakpoints. */
-
-:root {
   font-family: var(--font-body);
   font-synthesis: none;
 }
-/* Retain the existing desktop scale and default text size on touch layouts. */
+/* Preserve rem-based layout dimensions and compensate only for reading text. */
 @media (width > 800px) and (not (pointer: coarse)) {
   :root {
     font-size: 90%;
+    --reading-unit: calc(1rem / 0.9);
   }
 }
 
@@ -71,11 +80,11 @@
 }
 
 .site-header nav a {
-  font-size: calc(0.95rem * var(--type-scale));
+  font-size: var(--type-secondary);
 }
 
 .header-email-address {
-  font-size: calc(0.82rem * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: 550;
 }
 
@@ -99,7 +108,7 @@
 }
 
 .terminal-toolbar {
-  font-size: calc(0.72rem * var(--type-scale));
+  font-size: var(--type-caption);
 }
 
 .terminal-prompt,
@@ -117,7 +126,7 @@
 
 .terminal-suggestions button {
   font: inherit;
-  font-size: calc(0.72rem * var(--type-scale));
+  font-size: var(--type-caption);
 }
 
 .cta-button .text {
@@ -129,18 +138,18 @@
 }
 
 .project-content p {
-  font-size: calc(clamp(0.95rem, 1.3vw, 1.05rem) * var(--type-scale));
+  font-size: var(--reading-unit);
   line-height: 1.6;
 }
 
 .project-status {
-  font-size: calc(0.65rem * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: 600;
   line-height: 1.3;
 }
 
 .project-tags li {
-  font-size: calc(0.75rem * var(--type-scale));
+  font-size: var(--type-tag);
 }
 
 .project-links a,
@@ -148,25 +157,17 @@
 .subproject-link,
 .project-expand-button {
   font: inherit;
-  font-size: calc(0.86rem * var(--type-scale));
+  font-size: var(--type-caption);
   line-height: 1;
 }
 
 .subproject-copy h3 {
-  font-size: calc(clamp(1rem, 1.4vw, 1.2rem) * var(--type-scale));
+  font-size: var(--type-subheading);
 }
 
 .subproject-copy p {
-  font-size: calc(0.9rem * var(--type-scale));
+  font-size: var(--reading-unit);
   line-height: 1.55;
-}
-
-.subproject-metrics {
-  font-size: calc(0.8rem * var(--type-scale));
-}
-
-.subproject-metrics dd {
-  font-size: calc(1.1rem * var(--type-scale));
 }
 
 .subproject-link {
@@ -174,7 +175,7 @@
 }
 
 .personal-photo-caption {
-  font-size: calc(clamp(0.85rem, 1vw, 1rem) * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: 550;
   letter-spacing: -0.015em;
   line-height: 1.4;
@@ -187,40 +188,40 @@
 
 .secondary-project-toggle {
   font: inherit;
-  font-size: calc(0.7rem * var(--type-scale));
+  font-size: var(--type-caption);
 }
 
 .secondary-project-summary {
-  font-size: calc(0.88rem * var(--type-scale));
-  line-height: 1.48;
+  font-size: var(--type-secondary);
+  line-height: 1.55;
 }
 
 .secondary-project-tags > span {
-  font-size: calc(0.68rem * var(--type-scale));
+  font-size: var(--type-tag);
 }
 
 .secondary-project-links a,
 .secondary-project-photo-button {
-  font-size: calc(0.7rem * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: 600;
 }
 
 .secondary-project-source-note {
-  font-size: calc(0.68rem * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: 550;
 }
 
 .secondary-project-details-surface > p {
-  font-size: calc(0.95rem * var(--type-scale));
+  font-size: var(--type-secondary);
   line-height: 1.65;
 }
 
 .secondary-project-section h3 {
-  font-size: calc(1rem * var(--type-scale));
+  font-size: var(--type-subheading);
 }
 
 .secondary-project-section p {
-  font-size: calc(0.86rem * var(--type-scale));
+  font-size: var(--type-secondary);
   line-height: 1.55;
 }
 
@@ -237,7 +238,7 @@
 }
 
 .project-lightbox-position {
-  font-size: calc(0.8rem * var(--type-scale));
+  font-size: var(--type-caption);
 }
 
 .timeline-card-heading div > p {
@@ -251,13 +252,13 @@
 }
 
 .timeline-summary {
-  font-size: calc(clamp(0.95rem, 1.3vw, 1.05rem) * var(--type-scale));
+  font-size: var(--reading-unit);
   line-height: 1.65;
 }
 
 .contact-copy-button {
   font: inherit;
-  font-size: calc(0.72rem * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: 650;
 }
 
@@ -266,22 +267,22 @@
 }
 
 .contact-link-copy strong {
-  font-size: calc(1rem * var(--type-scale));
+  font-size: var(--reading-unit);
 }
 
 .contact-link-copy > span {
-  font-size: calc(0.82rem * var(--type-scale));
+  font-size: var(--type-caption);
   line-height: 1.4;
 }
 
 .contact-link-copy .contact-link-value {
   font-family: var(--font-code);
-  font-size: calc(0.72rem * var(--type-scale));
+  font-size: var(--type-caption);
 }
 
 .contact-link--email .contact-link-value {
   font-family: var(--font-body);
-  font-size: calc(clamp(0.95rem, 1.4vw, 1.05rem) * var(--type-scale));
+  font-size: var(--reading-unit);
   font-weight: 650;
 }
 
@@ -293,7 +294,7 @@
 }
 
 .testimonial-card blockquote {
-  font-size: calc(clamp(0.95rem, 1.2vw, 1.05rem) * var(--type-scale));
+  font-size: var(--reading-unit);
   line-height: 1.65;
 }
 
@@ -302,12 +303,12 @@
 }
 
 .testimonial-card footer p {
-  font-size: calc(0.78rem * var(--type-scale));
+  font-size: var(--type-caption);
   line-height: 1.45;
 }
 
 .contact-footer {
-  font-size: calc(0.78rem * var(--type-scale));
+  font-size: var(--type-caption);
 }
 
 .contact-footer a {
@@ -315,7 +316,7 @@
 }
 
 .marquee-item-name {
-  font-size: calc(0.85rem * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: 700;
   line-height: 1;
 }
@@ -323,12 +324,12 @@
 @media (max-width: 800px) {
 
   .mobile-menu summary {
-    font-size: calc(0.8rem * var(--type-scale));
+    font-size: var(--type-caption);
     font-weight: 700;
   }
 
   .mobile-menu nav a {
-    font-size: calc(0.9rem * var(--type-scale));
+    font-size: var(--type-secondary);
   }
 }
 
@@ -346,14 +347,9 @@
     font-size: calc(0.75rem * var(--type-scale));
   }
 
-  .project-links a,
-  .project-links .project-gallery-button,
-  .project-expand-button {
-    font-size: calc(0.78rem * var(--type-scale));
-  }
 }
 
-/* Shared font roles and hierarchy. Adjust the tokens above to tune the experiment. */
+/* Shared font roles and hierarchy. */
 
 body {
   font-size: var(--type-body);
@@ -501,7 +497,7 @@ time,
 
 .timeline-card time {
   font-family: var(--font-heading);
-  font-size: calc(0.78rem * var(--type-scale));
+  font-size: var(--type-caption);
   font-weight: var(--weight-medium);
   letter-spacing: 0.015em;
 }
@@ -514,15 +510,7 @@ time,
 }
 
 .project-card .project-status {
-  font-size: calc(0.75rem * var(--type-scale));
   font-weight: var(--weight-medium);
-}
-
-.subproject-metrics dd {
-  font-family: var(--font-accent);
-  font-size: calc(1.2rem * var(--type-scale));
-  font-weight: var(--weight-number);
-  letter-spacing: -0.02em;
 }
 
 .cta-button .text,
