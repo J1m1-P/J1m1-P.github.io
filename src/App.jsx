@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import DeskMat from "./components/layout/desk-mat/DeskMat.jsx";
 import LoadingScreen from "./components/layout/LoadingScreen.jsx";
 import RouteImagePreloader from "./components/layout/RouteImagePreloader.jsx";
 import SiteHeader from "./components/layout/SiteHeader.jsx";
@@ -82,6 +83,7 @@ const App = () => {
         onTransitionComplete={completePersonalTransition}
       />
       <main>
+        <DeskMat />
         <Routes>
           <Route path="/" element={<HomePage loading={loading} />} />
           <Route path="/about" element={<AboutPage />} />

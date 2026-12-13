@@ -1,0 +1,88 @@
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+.desk-mat {
+  --mat-opacity: 0.1;
+  position: absolute;
+  inset: 4.5rem 0 0;
+  z-index: -1;
+  container: mat / size;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.desk-mat::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: url("./grid.svg") center / 100% 100% no-repeat;
+  opacity: var(--mat-opacity);
+  mask-image: linear-gradient(to right, black, #000c 22% 78%, black);
+}
+
+.desk-mat > svg {
+  display: block;
+  font: 10px monospace;
+  letter-spacing: 1px;
+  opacity: var(--mat-opacity);
+}
+
+.desk-mat--quiet {
+  --mat-opacity: 0.075;
+}
+
+.desk-mat--hero {
+  --mat-opacity: 0.15;
+}
+
+.desk-mat--hero::before {
+  mask-image: radial-gradient(ellipse 53% 53% at 24% 50%, #0001, #0003 42%, black);
+}
+
+.mat-frame {
+  transform: translateX(-7.5vw) scale(.72);
+  transform-origin: right top;
+}
+
+.mat-mobile,
+.mat-states {
+  display: none;
+}
+
+@container mat (width >= 1240px) and (height >= 720px) {
+  .mat-states {
+    display: inline;
+    opacity: .75;
+  }
+}
+
+@container mat (height <= 720px) {
+  .mat-reference { transform: scale(.78); }
+  .mat-spi { transform: scale(.8); transform-origin: left bottom; }
+}
+
+@container mat (height <= 610px) {
+  .mat-reference { transform: scale(.68); }
+  .mat-spi { display: none; }
+}
+
+@container mat (height <= 670px) {
+  .mat-board, .desk-mat--hero .mat-stamp { display: none; }
+}
+
+@container mat (width <= 1024px) {
+  .mat-reference, .mat-spi, .mat-board, .desk-mat--hero .mat-stamp,
+  .mat-frame, .mat-gallery { display: none; }
+  .mat-mobile { display: inline; }
+}
+
+@container mat (width <= 720px) {
+  .mat-bus { transform: scale(.5); transform-origin: right top; }
+}
+
+@container mat (width <= 390px) {
+  use.mat-mobile { transform: translateX(25px); }
+}

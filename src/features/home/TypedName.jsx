@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./typed-name.css";
 
 // Milliseconds from loader dismissal.
-const keystrokes = [1080, 1265, 1400, 1560, 1685];
+const keystrokes = [1080, 1265, 1400, 1560, 1685, 1850];
 
 const TypedName = ({ loading, name }) => {
   // Only the homepage mounted under the initial loader gets the animation.

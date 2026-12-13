@@ -13,7 +13,7 @@ export const site = {
 
   intro: {
     greeting: "Hi, I’m",
-    name: "Jimmy",
+    name: "Jimmy.",
     role: "3rd Year Engineering Physics (ENPH) @ UBC",
     button: "Get to Know Me",
     buttonTo: "/about",

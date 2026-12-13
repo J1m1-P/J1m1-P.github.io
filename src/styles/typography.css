@@ -405,7 +405,7 @@ time,
 }
 
 .intro-name {
-  font-size: min(22cqi, 10rem);
+  font-size: min(19.8cqi, 9rem);
   font-weight: var(--weight-heading);
   letter-spacing: -0.055em;
   line-height: 1;

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Repeat a 15 degree sector around the drafting origin. -->
+    <g id="sector">
+      <path d="M16 0H94" opacity=".53"/>
+      <path d="M94 0h12M99-8.66l6-.52M98-17.28l6-1.04"/>
+    </g>
+    <g id="quadrant">
+      <use href="#sector"/>
+      <use href="#sector" transform="rotate(-15)"/>
+      <use href="#sector" transform="rotate(-30)"/>
+      <use href="#sector" transform="rotate(-45)"/>
+      <use href="#sector" transform="rotate(-60)"/>
+      <use href="#sector" transform="rotate(-75)"/>
+    </g>
+    <g id="angles">
+      <path d="M-106 0a106 106 0 0 1 212 0M-94 0a94 94 0 0 1 188 0M-128 0h256M0-130V14"/>
+      <path d="M-56 0a56 56 0 0 1 112 0" stroke-dasharray="3 3"/>
+      <use href="#quadrant"/>
+      <use href="#quadrant" transform="scale(-1 1)"/>
+      <circle r="9"/>
+      <g text-anchor="middle">
+        <text stroke="none" fill="#e3edf4" x="-105" y="-55">150°</text><text stroke="none" fill="#e3edf4" x="-63" y="-98">120°</text>
+        <text stroke="none" fill="#e3edf4" x="64" y="-98">60°</text><text stroke="none" fill="#e3edf4" x="106" y="-55">30°</text>
+        <text stroke="none" fill="#e3edf4" x="118" y="15">0°</text>
+      </g>
+    </g>
+    <g id="pads" stroke-width="4">
+      <path d="M-21-45v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13m6-13v13"/>
+    </g>
+    <circle id="via" r="3" stroke-width="2"/>
+    <path id="cycle" d="M0 0v-14h20V0h20" />
+    <path id="cross" d="M-6 0H6M0-6V6"/>
+    <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#acd3ee"/>
+    </marker>
+  </defs>
+
+  <g id="reference">
+    <use href="#angles" x="260" y="150"/>
+    <!-- RC low-pass reference -->
+    <g transform="translate(460 58)">
+      <path d="M4 0h25l4-8 8 16 8-16 8 16 8-16 4 8h77M100 0v24m-13 0h26m-26 6h26m-13 0v19m-12 0h24m-20 5h16m-12 5h8"/>
+      <circle r="4"/><circle cx="150" r="4"/><circle cx="100" r="2.5" fill="#acd3ee"/>
+      <text stroke="none" fill="#e3edf4" x="-8" y="-15">IN</text><text stroke="none" fill="#e3edf4" x="45" y="-19">R</text>
+      <text stroke="none" fill="#e3edf4" x="140" y="-15">OUT</text><text stroke="none" fill="#e3edf4" x="120" y="31">C</text>
+      <text stroke="none" fill="#e3edf4" y="86">f_c = 1 / (2πRC)</text>
+    </g>
+  </g>
+  <!-- QFP-32 land pattern and fan-out -->
+  <g id="board" transform="translate(-150 85)">
+    <use href="#pads"/><use href="#pads" transform="rotate(90)"/>
+    <use href="#pads" transform="rotate(180)"/><use href="#pads" transform="rotate(270)"/>
+    <path d="M-29-21l8-8h50v58h-58z"/>
+    <circle cx="-19" cy="-19" r="2" fill="#acd3ee"/>
+    <text stroke="none" fill="#e3edf4" x="-17" y="4">STM32</text>
+    <text stroke="none" fill="#e3edf4" x="-229" y="-26">TX</text><text stroke="none" fill="#e3edf4" x="-278" y="23">RX</text>
+    <text stroke="none" fill="#e3edf4" x="50" y="-19">SCL</text><text stroke="none" fill="#e3edf4" x="50" y="10">SDA</text>
+    <path d="M-45-15h-34l-20-20h-66l-18 18h-44M-45-9h-38l-20-20h-58l-18 18h-26l-18 18h-53M-45 9h-65l-24 24h-53M-45 15h-61l-24 24h-23l-16 16v36M45-9h30l25-25h60M45-3h34l25-25h56M45 15h45l25 25v100" stroke-width="1.5"/>
+    <use href="#via" x="-230" y="-17"/><use href="#via" x="-279" y="7"/>
+    <use href="#via" x="-190" y="33"/>
+    <use href="#via" x="-169" y="94"/><use href="#via" x="115" y="143"/>
+  </g>
+
+  <g id="spi" transform="translate(160 -118)">
+      <path d="M40-10v83M120-10v83M200-10v83M280-10v83M360-10v83" stroke-dasharray="3 4" opacity=".65"/>
+      <text stroke="none" fill="#e3edf4" y="14">SCK</text><text stroke="none" fill="#e3edf4" y="42">MOSI</text><text stroke="none" fill="#e3edf4" y="70">CS</text><path d="M0 60h13"/>
+      <g transform="translate(40 16)" stroke="#deebf4" stroke-width="1.5">
+        <use href="#cycle"/><use href="#cycle" x="40"/><use href="#cycle" x="80"/>
+        <use href="#cycle" x="120"/><use href="#cycle" x="160"/><use href="#cycle" x="200"/>
+        <use href="#cycle" x="240"/><use href="#cycle" x="280"/>
+        <path d="M-20 0H0M320 0h20M-20 28H20V14h80v14h40V14h40v14h80V14h40v14h40M-20 42h10v14h340V42h10"/>
+      </g>
+  </g>
+
+  <g id="stamp" transform="translate(-225 -67)">
+      <path d="M0 0h185v30H0zM135 0v30"/>
+      <text stroke="none" fill="#e3edf4" x="19" y="19" style="letter-spacing:2px">J1M1_REV_01</text>
+      <use href="#cross" x="160" y="15"/><circle cx="160" cy="15" r="9"/>
+  </g>
+
+  <!-- Narrow routing channel along the right edge. -->
+  <g id="bus" stroke-width="1.5">
+    <path d="M0 0l-28 28v90l14 14v64M0 10l-21 21v84l14 14v40"/>
+    <use href="#via" x="-14" y="199"/><use href="#via" x="-7" y="172"/>
+  </g>
+
+  <g id="frame">
+    <g marker-end="url(#arrow)">
+      <path d="M0 0V-66"/><path d="M0 0l60 26"/><path d="M0 0l-44 34"/>
+    </g>
+    <path d="M-44 34l60 26 44-34M0-42l40 17v42" stroke-dasharray="3 4" opacity=".6"/>
+    <circle r="5"/>
+    <text stroke="none" fill="#e3edf4" x="-57" y="45">X</text><text stroke="none" fill="#e3edf4" x="66" y="32">Y</text><text stroke="none" fill="#e3edf4" x="-3" y="-73">Z</text>
+  </g>
+
+  <g id="states" text-anchor="middle">
+    <rect x="-24" y="-12" width="48" height="24" rx="12"/>
+    <rect x="56" y="-12" width="48" height="24" rx="12"/>
+    <rect x="136" y="-12" width="48" height="24" rx="12"/>
+    <text stroke="none" fill="#e3edf4" y="4">INIT</text><text stroke="none" fill="#e3edf4" x="80" y="4">IDLE</text><text stroke="none" fill="#e3edf4" x="160" y="4">RUN</text>
+    <path d="M24 0H55M104 0h31M160 12v18H80V13" marker-end="url(#arrow)"/>
+  </g>
+</svg>
